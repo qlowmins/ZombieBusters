@@ -41,7 +41,7 @@ public class Crouch : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(key) || (key == KeyCode.LeftShift && Input.GetKey(KeyCode.RightShift)))
+        if (Input.GetKey(key) || (key == KeyCode.LeftControl && Input.GetKey(KeyCode.RightControl)))
         {
             // Enforce a low head.
             if (headToLower)

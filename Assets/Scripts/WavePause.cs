@@ -1,10 +1,15 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [DefaultExecutionOrder(-100)]
 public sealed class WavePause : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
+    [SerializeField] private Button storeButton;
+    [SerializeField] private WeaponStore store;
+    [SerializeField] private bool enableStore;
 
     private static int inputBlockedFrame = -1;
 
@@ -14,13 +19,27 @@ public sealed class WavePause : MonoBehaviour
     private void Awake()
     {
         panel.SetActive(false);
+        if (storeButton != null) storeButton.gameObject.SetActive(enableStore);
+        if (store != null) store.gameObject.SetActive(enableStore);
+        if (enableStore)
+        {
+            storeButton.onClick.AddListener(OpenStore);
+            store.Closed += ReturnFromStore;
+        }
     }
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            TogglePause();
+            if (enableStore && store.IsOpen)
+            {
+                store.Close();
+            }
+            else
+            {
+                TogglePause();
+            }
         }
     }
 
@@ -45,12 +64,27 @@ public sealed class WavePause : MonoBehaviour
     private void SetPaused(bool paused)
     {
         IsPaused = paused;
+        if (!paused && enableStore && store.IsOpen) store.Close();
         panel.SetActive(paused);
         inputBlockedFrame = Time.frameCount;
         Time.timeScale = paused ? 0f : 1f;
         AudioListener.pause = paused;
         Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = paused;
+    }
+
+    private void OpenStore()
+    {
+        panel.SetActive(false);
+        store.Open();
+    }
+
+    private void ReturnFromStore()
+    {
+        if (!IsPaused) return;
+
+        panel.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(storeButton.gameObject);
     }
 
     private void OnDisable()

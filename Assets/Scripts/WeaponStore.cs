@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -23,11 +24,15 @@ public sealed class WeaponStore : MonoBehaviour
     [SerializeField] private TMP_Text starterUpgradeLabel;
     [SerializeField] private Button upgradeHeavy;
     [SerializeField] private TMP_Text heavyUpgradeLabel;
+    [SerializeField] private bool nextWave;
+
+    public bool IsOpen => panel.activeSelf;
+    public event Action Closed;
 
     private void Awake()
     {
         panel.SetActive(false);
-        openButton.onClick.AddListener(Open);
+        if (openButton != null) openButton.onClick.AddListener(Open);
         backButton.onClick.AddListener(Close);
         buyHeavy.onClick.AddListener(BuyHeavyPistol);
         equipStarter.onClick.AddListener(() => Equip(WeaponId.StarterPistol));
@@ -39,24 +44,27 @@ public sealed class WeaponStore : MonoBehaviour
 
     private void Update()
     {
-        if (panel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        if (!nextWave && IsOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             Close();
         }
     }
 
-    private void Open()
+    public void Open()
     {
-        feedback.text = string.Empty;
+        feedback.text = nextWave ? "Loadout changes apply on the next deployment." : string.Empty;
         Refresh();
         panel.SetActive(true);
         EventSystem.current.SetSelectedGameObject(backButton.gameObject);
     }
 
-    private void Close()
+    public void Close()
     {
+        if (!IsOpen) return;
+
         panel.SetActive(false);
-        EventSystem.current.SetSelectedGameObject(openButton.gameObject);
+        if (openButton != null) EventSystem.current.SetSelectedGameObject(openButton.gameObject);
+        Closed?.Invoke();
     }
 
     private void BuyHeavyPistol()
@@ -80,7 +88,8 @@ public sealed class WeaponStore : MonoBehaviour
     {
         if (WeaponProfile.TryEquip(weapon))
         {
-            feedback.text = $"{WeaponCatalog.Get(weapon).Name} equipped.";
+            string name = WeaponCatalog.Get(weapon).Name;
+            feedback.text = nextWave ? $"{name} selected for next deployment." : $"{name} equipped.";
             Refresh();
         }
         else if (WeaponProfile.Owns(weapon))

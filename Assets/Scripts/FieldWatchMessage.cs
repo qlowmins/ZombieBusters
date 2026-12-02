@@ -4,46 +4,46 @@ using UnityEngine;
 
 public sealed class FieldWatchMessage : MonoBehaviour
 {
-    public const float RescueDisplaySeconds = 4f;
-
+    private const float ObjectiveDisplaySeconds = 5f;
     private const float OpeningDisplaySeconds = 10f;
     private const float StoryDisplaySeconds = 6f;
 
-    [SerializeField] private GameObject openingObjective;
     [SerializeField] private GameObject card;
     [SerializeField] private TMP_Text messageText;
+    [SerializeField] private GameObject objectiveCard;
+    [SerializeField, TextArea] private string firstSample = "First sample confirmed, Ryder. Keep the canister sealed.";
+    [SerializeField, TextArea] private string goliathWarning = "Goliath ahead, Ryder. Back away when it winds up to strike.";
 
     private readonly Queue<(string Text, float Duration)> pending = new Queue<(string, float)>();
     private string openingText;
     private bool showingOpening;
     private float secondsRemaining;
+    private GameObject activeCard;
 
     private void Awake()
     {
-        if (openingObjective != null)
+        card.SetActive(false);
+        activeCard = card;
+        if (objectiveCard != null)
         {
             openingText = messageText.text;
+            activeCard = objectiveCard;
+            secondsRemaining = ObjectiveDisplaySeconds;
+            objectiveCard.SetActive(true);
         }
-
-        card.SetActive(false);
     }
 
     public void ShowFirstSample()
     {
-        QueueStory("First sample confirmed, Ryder. Keep the canister sealed.", StoryDisplaySeconds);
+        QueueStory(firstSample, StoryDisplaySeconds);
     }
 
     public void ShowGoliathWarning()
     {
-        QueueStory("Goliath ahead, Ryder. Back away when it winds up to strike.", StoryDisplaySeconds);
+        QueueStory(goliathWarning, StoryDisplaySeconds);
     }
 
-    public void ShowRescueUpdate()
-    {
-        QueueStory("Widowmayer is down. The rescue team is at the extraction point.", RescueDisplaySeconds);
-    }
-
-    private void QueueStory(string message, float duration)
+    public void QueueStory(string message, float duration)
     {
         pending.Enqueue((message, duration));
         if (showingOpening)
@@ -57,19 +57,21 @@ public sealed class FieldWatchMessage : MonoBehaviour
     {
         if (WavePause.BlocksGameplayInput)
         {
-            card.SetActive(false);
+            activeCard.SetActive(false);
             return;
         }
 
         secondsRemaining -= Time.unscaledDeltaTime;
         if (secondsRemaining <= 0f)
         {
+            activeCard.SetActive(false);
+            activeCard = card;
             showingOpening = false;
             if (pending.Count > 0)
             {
                 (messageText.text, secondsRemaining) = pending.Dequeue();
             }
-            else if (openingText != null && !openingObjective.activeInHierarchy)
+            else if (openingText != null)
             {
                 messageText.text = openingText;
                 openingText = null;
@@ -78,6 +80,6 @@ public sealed class FieldWatchMessage : MonoBehaviour
             }
         }
 
-        card.SetActive(secondsRemaining > 0f);
+        activeCard.SetActive(secondsRemaining > 0f);
     }
 }

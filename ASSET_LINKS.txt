@@ -1,0 +1,141 @@
+ZombieBusters asset links
+========================
+
+
+Characters and animation
+
+Microsoft Rocketbox: Dr. Edward Grey (Medical Male 03) and the lab assistant (Medical Female 02)
+  Original models: https://github.com/microsoft/Microsoft-Rocketbox
+  Shapeweld VRM downloads used for conversion: https://shapeweld.com/free-vrm-models/rocketbox
+  Bundled MIT notice: Assets/Prefabs/Genesis/Art/Rocketbox MIT.txt
+
+Adobe Mixamo: Yaku J Ignite (Zombie Idle), Zombiegirl W Kurniawan (Zombie Scratch Idle), and Pumpkinhulk L Shaw (Zombie Scream)
+  Catalog: https://www.mixamo.com/
+
+Spider Monster by konared: Widowmayer
+  TurboSquid: https://www.turbosquid.com/3d-models/ready-spider-monster-model-1505616
+  Bundled notice: Assets/Prefabs/Wave3/Widowmayer/Third Party Notice.txt
+
+Environments, textures, and props
+
+Science Laboratory and Cleanroom by 3DAssets.dev: Genesis Lab equipment
+  Source pack: https://3dassets.dev/packs/science-laboratory-and-cleanroom
+  Starter scene: https://3dassets.dev/assets/science-laboratory-and-cleanroom-laborat-fe14c4c6-starter-scene
+
+Concrete 034 from ambientCG: Genesis Lab concrete maps
+  Source: https://ambientcg.com/view?id=Concrete034
+
+Mines and Cave Modular Set by Loafbrr: Wave 3 abandoned mine
+  itch.io: https://loafbrr.itch.io/mines-and-cave-set
+  OpenGameArt: https://opengameart.org/content/mines-and-cave-set
+  Bundled notice: Assets/Prefabs/Wave3/AbandonedMine/Third Party Notice.txt
+
+Russian Buildings Pack by MadMedicSoft
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/environments/urban/russian-buildings-pack-113375
+
+Brick House by Aerolife
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/environments/urban/brick-house-74214
+
+Village Houses Pack by GBAndrewGB: the two VillagePack houses, fence, and well
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/characters/village-houses-pack-63695
+
+PBR medieval houses pack by Gregory Seguru: likely source for the log, stone, and timber houses
+  The names and two triangle counts match. The timber house differs by 20 triangles.
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/environments/fantasy/pbr-medieval-houses-pack-71546
+
+Realistic Tree 9 [Rainbow Tree] by Pixel Games
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/vegetation/trees/realistic-tree-9-rainbow-tree-54622
+
+Realistic Tree Pack Vol. 1: Tree1 and Tree 2
+  Unity Asset Store (deprecated listing): https://assetstore.unity.com/packages/3d/vegetation/trees/realistic-tree-pack-vol-1-50418
+
+Rocks FREE Pack
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/props/exterior/rocks-free-pack-98219
+
+Alps Field from Poly Haven: outdoor sky HDRI
+  Source: https://polyhaven.com/a/alps_field
+
+Unity Standard Assets: MudRockyAlbedoSpecular terrain texture
+  Unity Asset Store: https://assetstore.unity.com/packages/essentials/asset-packs/standard-assets-32351
+
+Pirate Coin by DavePixel: gold pickup coin
+  Unity Asset Store: https://assetstore.unity.com/packages/3d/props/pirate-coin-207743
+  Bundled readme: Assets/DavePixel/ReadMe!.rtf.txt
+
+Guns Pack: Low Poly Guns Collection by Fun Assets
+  Unity Asset Store: https://marketplace.unity.com/packages/3d/props/guns/guns-pack-low-poly-guns-collection-192553
+
+Controller, interface, artwork, and fonts
+
+Mini First Person Controller by Simon Canari: player controls and movement sounds
+  Unity Asset Store: https://assetstore.unity.com/packages/tools/input-management/mini-first-person-controller-174710
+
+TextMesh Pro and its bundled EmojiOne sprite sheet
+  Unity documentation: https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html
+  EmojiOne website (redirects to JoyPixels): https://www.emojione.com/
+  Bundled sprite attribution: Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt
+
+Liberation Sans
+  Source: https://github.com/liberationfonts/liberation-fonts
+  Bundled license: Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt
+
+Roboto Bold: https://fonts.google.com/specimen/Roboto
+PTF Nordic Rnd by prismtone: https://www.dafont.com/ptf-nordic.font
+
+TextMesh Pro example fonts
+  Anton: https://fonts.google.com/specimen/Anton
+  Bangers: https://fonts.google.com/specimen/Bangers
+  Oswald Bold: https://fonts.google.com/specimen/Oswald
+  Electronic Highway Sign by Ash Pikachu Font: https://www.dafont.com/electronic-highway-sign.font
+
+Canva artwork: menu, mechanics, cutscenes, and win and loss screens
+  The exports identify design DAHZBtAr04s. Access and individual stock sources remain unverified.
+  Design: https://www.canva.com/design/DAHZBtAr04s/view
+
+Audio
+
+6 Zombie Sounds by ChibiBagu: Death3.wav, imported as ZombieDeath.wav
+  OpenGameArt: https://opengameart.org/content/6-zombie-sounds
+  Creator profile: https://twitter.com/BaguetteChibi
+
+Licenses and project credits
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+SIL Open Font License: http://scripts.sil.org/OFL
+
+Original Genesis Lab artwork credits: Assets/Prefabs/Genesis/Art/Asset credits.txt
+Full attribution details: CREDITS.md
+
+Assets with unverified sources
+
+Mossy rocks: Assets/MossyRocks/
+  Possible match: https://assetstore.unity.com/packages/3d/environments/mossy-rocks-photoscanned-70208
+
+Medieval house props: Assets/Medival house/
+  Barrel, bowl, boxes, buckets, coach, roof ledge, and related pieces.
+
+DNA canister
+  Assets/Main Game Assets/capsulas_energia.fbx
+  Assets/vessel materials/
+
+Terrain textures
+  grass.jpg, grass2.png, rock.jpg, soil.jpg, soil2.jpg
+
+HUD icons
+  Assets/Main Game Assets/healthIcon.png
+  Assets/capsuleImage2.png
+
+Background music and sound effects
+  Assets/Audio/bgMusic.mp3
+  Assets/Audio/bg2Music.mp3
+  Assets/Audio/collectSound.mp3
+  Assets/Audio/bigZombie.mp3
+  Assets/Audio/zombieEating.mp3
+  Assets/Audio/zombieSound.mp3
+
+Other images with unverified sources
+  Assets/2.png
+  Assets/3.png
+  Assets/menuBg.png

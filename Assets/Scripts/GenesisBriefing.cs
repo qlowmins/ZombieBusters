@@ -24,12 +24,19 @@ public sealed class GenesisBriefing : MonoBehaviour
     [SerializeField] private TMP_Text cardTitle;
     [SerializeField] private TMP_Text cardBody;
     [SerializeField] private Button acknowledgeButton;
+    [SerializeField] private ScrollRect cardScroll;
+    [SerializeField] private RectTransform researchGallery;
+    [SerializeField] private Sprite[] researchImages = System.Array.Empty<Sprite>();
     [SerializeField, TextArea(4, 8)] private string researchNotes;
     [SerializeField, TextArea(4, 8)] private string missionBrief;
 
     private FirstPersonLook look;
     private FirstPersonMovement movement;
     private Rigidbody playerBody;
+    private Behaviour[] suspendedControls;
+    private bool[] wasEnabled;
+    private bool wasKinematic;
+    private RigidbodyInterpolation bodyInterpolation;
     private Subject cardSubject;
     private bool readFile;
     private bool spokeToDoctor;
@@ -42,7 +49,11 @@ public sealed class GenesisBriefing : MonoBehaviour
         look = view.GetComponent<FirstPersonLook>();
         movement = view.GetComponentInParent<FirstPersonMovement>();
         playerBody = movement.GetComponent<Rigidbody>();
+        suspendedControls = new Behaviour[] { pause, look, movement, movement.GetComponentInChildren<Crouch>(),
+            movement.GetComponentInChildren<Jump>(), view.GetComponent<Zoom>() };
+        wasEnabled = new bool[suspendedControls.Length];
         briefingCard.SetActive(false);
+        PopulateResearchGallery();
         acknowledgeButton.onClick.AddListener(Acknowledge);
         SetPrompt(string.Empty);
         UpdateChecklist();
@@ -120,10 +131,14 @@ public sealed class GenesisBriefing : MonoBehaviour
             bool isFile = target == Subject.ResearchFile;
             cardTitle.text = isFile ? "Research file" : "Dr. Edward Grey";
             cardBody.text = isFile ? researchNotes : missionBrief;
+            researchGallery.gameObject.SetActive(isFile && researchGallery.childCount > 0);
             briefingCard.SetActive(true);
             reticle.SetActive(false);
             SetPrompt(string.Empty);
             SetControlsEnabled(false);
+            Canvas.ForceUpdateCanvases();
+            cardScroll.StopMovement();
+            cardScroll.verticalNormalizedPosition = 1f;
             EventSystem.current.SetSelectedGameObject(acknowledgeButton.gameObject);
         }
     }
@@ -146,12 +161,52 @@ public sealed class GenesisBriefing : MonoBehaviour
 
     private void SetControlsEnabled(bool enabled)
     {
-        pause.enabled = enabled;
-        look.enabled = enabled;
-        movement.enabled = enabled;
-        playerBody.velocity = Vector3.zero;
+        if (enabled)
+        {
+            playerBody.isKinematic = wasKinematic;
+            playerBody.interpolation = bodyInterpolation;
+        }
+        else
+        {
+            wasKinematic = playerBody.isKinematic;
+            bodyInterpolation = playerBody.interpolation;
+            if (!wasKinematic)
+            {
+                playerBody.velocity = Vector3.zero;
+                playerBody.angularVelocity = Vector3.zero;
+            }
+            playerBody.interpolation = RigidbodyInterpolation.None;
+            playerBody.isKinematic = true;
+        }
+
+        for (int i = 0; i < suspendedControls.Length; i++)
+        {
+            Behaviour control = suspendedControls[i];
+            if (control == null) continue;
+            if (!enabled) wasEnabled[i] = control.enabled;
+            control.enabled = enabled && wasEnabled[i];
+        }
+
+        look.DiscardLookInput();
         Cursor.lockState = enabled ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !enabled;
+    }
+
+    private void PopulateResearchGallery()
+    {
+        foreach (Sprite sprite in researchImages)
+        {
+            if (sprite == null) continue;
+
+            var entry = new GameObject(sprite.name, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            entry.layer = researchGallery.gameObject.layer;
+            entry.transform.SetParent(researchGallery, false);
+            Image image = entry.GetComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            entry.GetComponent<LayoutElement>().preferredHeight = 340f;
+        }
     }
 
     private void SetPrompt(string value)
@@ -171,8 +226,8 @@ public sealed class GenesisBriefing : MonoBehaviour
             return;
         }
 
-        string file = readFile ? "<color=#79E5C5>DONE</color>   Research file" : "Read the research file at the left desk";
-        string talk = spokeToDoctor ? "<color=#79E5C5>DONE</color>   Dr. Grey" : "Speak to Dr. Grey at the right station";
-        checklist.text = $"{file}\n{talk}";
+        checklist.text = readFile
+            ? "<color=#79E5C5>DONE</color>   Research file\nSpeak to Dr. Grey at the right station"
+            : "Read the research file at the left desk";
     }
 }

@@ -9,6 +9,13 @@ public class FirstPersonLook : MonoBehaviour
 
     Vector2 velocity;
     Vector2 frameVelocity;
+    int ignoreInputThroughFrame = -1;
+
+    public void DiscardLookInput()
+    {
+        frameVelocity = Vector2.zero;
+        ignoreInputThroughFrame = Time.frameCount + 1;
+    }
 
 
     void Reset()
@@ -25,7 +32,7 @@ public class FirstPersonLook : MonoBehaviour
 
     void Update()
     {
-        if (WavePause.BlocksGameplayInput)
+        if (WavePause.BlocksGameplayInput || Time.frameCount <= ignoreInputThroughFrame)
         {
             frameVelocity = Vector2.zero;
             return;

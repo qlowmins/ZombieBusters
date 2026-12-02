@@ -5,8 +5,6 @@ using UnityEngine.UI;
 
 public sealed class CureEpilogue : MonoBehaviour
 {
-    private enum Phase { GreyRadio, RyderRadio, Intake, Trial }
-
     [SerializeField] private Camera view;
     [SerializeField] private Transform intakeStart;
     [SerializeField] private Transform intakeEnd;
@@ -21,16 +19,10 @@ public sealed class CureEpilogue : MonoBehaviour
     [SerializeField] private TMP_Text captionTitle;
     [SerializeField] private TMP_Text caption;
     [SerializeField] private Button continueButton;
-    [SerializeField] private FieldWatchMessage fieldWatch;
-
-    private const float RadioLineSeconds = 3f;
-    private const float RadioSeconds = FieldWatchMessage.RescueDisplaySeconds + RadioLineSeconds;
     private const float IntakeSeconds = 5.5f;
     private const float TrialMoveSeconds = 7f;
-    private string intakeTitle;
-    private string intakeCaption;
     private float startedAt;
-    private Phase phase;
+    private bool trialStarted;
     private bool leaving;
 
     private void Start()
@@ -38,12 +30,6 @@ public sealed class CureEpilogue : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         startedAt = Time.unscaledTime;
-        intakeTitle = captionTitle.text;
-        intakeCaption = caption.text;
-        captionTitle.text = "Extraction radio";
-        captionTitle.enabled = false;
-        caption.enabled = false;
-        fieldWatch.ShowRescueUpdate();
         continueButton.gameObject.SetActive(false);
         continueButton.onClick.AddListener(ContinueToWinner);
         trialLighting.SetActive(false);
@@ -53,36 +39,15 @@ public sealed class CureEpilogue : MonoBehaviour
     private void Update()
     {
         float elapsed = Time.unscaledTime - startedAt;
-        if (elapsed < RadioSeconds)
+        if (elapsed < IntakeSeconds)
         {
-            if (phase == Phase.GreyRadio && elapsed >= FieldWatchMessage.RescueDisplaySeconds)
-            {
-                phase = Phase.RyderRadio;
-                captionTitle.enabled = true;
-                caption.enabled = true;
-                caption.text = "<b>Ryder</b>  Copy, Dr. Grey. I have the DNA samples.";
-            }
+            FrameShot(intakeStart, intakeEnd, elapsed / IntakeSeconds);
             return;
         }
 
-        float labElapsed = elapsed - RadioSeconds;
-        if (labElapsed < IntakeSeconds)
+        if (!trialStarted)
         {
-            if (phase != Phase.Intake)
-            {
-                phase = Phase.Intake;
-                captionTitle.enabled = true;
-                caption.enabled = true;
-                captionTitle.text = intakeTitle;
-                caption.text = intakeCaption;
-            }
-            FrameShot(intakeStart, intakeEnd, labElapsed / IntakeSeconds);
-            return;
-        }
-
-        if (phase != Phase.Trial)
-        {
-            phase = Phase.Trial;
+            trialStarted = true;
             trialLighting.SetActive(true);
             monitor.text = "TRIAL ACTIVE";
             captionTitle.text = "The first cure trial";
@@ -90,7 +55,7 @@ public sealed class CureEpilogue : MonoBehaviour
             continueButton.gameObject.SetActive(true);
         }
 
-        float trialElapsed = labElapsed - IntakeSeconds;
+        float trialElapsed = elapsed - IntakeSeconds;
         FrameShot(trialStart, trialEnd, trialElapsed / TrialMoveSeconds);
         greyReach.SampleAnimation(greyRig, Mathf.Min(trialElapsed, greyReach.length));
         assistantReach.SampleAnimation(assistantRig, Mathf.Min(trialElapsed, assistantReach.length));
@@ -110,7 +75,7 @@ public sealed class CureEpilogue : MonoBehaviour
 
     private void ContinueToWinner()
     {
-        if (phase != Phase.Trial || leaving)
+        if (!trialStarted || leaving)
         {
             return;
         }

@@ -16,22 +16,24 @@ public sealed class WaveOneLoadout : MonoBehaviour
     {
         public int Magazine;
         public int Reserve;
+        public readonly int Damage;
 
         public WeaponAmmo(WeaponId weapon)
         {
             WeaponSpec spec = WeaponCatalog.Get(weapon);
             Magazine = spec.MagazineSize;
             Reserve = spec.StartingReserve;
+            Damage = WeaponProfile.Damage(weapon);
         }
     }
 
     private WeaponAmmo starterAmmo;
     private WeaponAmmo heavyAmmo;
-    private WeaponAmmo ActiveAmmo => EquippedWeapon == WeaponId.StarterPistol ? starterAmmo : heavyAmmo;
+    private WeaponAmmo ActiveAmmo => AmmoFor(EquippedWeapon);
 
     public event Action<WeaponId> WeaponSwitched;
     public WeaponId EquippedWeapon { get; private set; }
-    public int ShotDamage => WeaponProfile.Damage(EquippedWeapon);
+    public int ShotDamage => ActiveAmmo.Damage;
     public int Magazine => ActiveAmmo.Magazine;
     public int Reserve => ActiveAmmo.Reserve;
     public int HealthKits { get; private set; }
@@ -71,7 +73,7 @@ public sealed class WaveOneLoadout : MonoBehaviour
 
     public bool TrySwitchWeapon(WeaponId weapon)
     {
-        if (!CanAct || weapon == EquippedWeapon || !WeaponProfile.Owns(weapon))
+        if (!CanAct || weapon == EquippedWeapon || AmmoFor(weapon) == null)
         {
             return false;
         }
@@ -143,10 +145,17 @@ public sealed class WaveOneLoadout : MonoBehaviour
 
     private bool CanAct => !WavePause.BlocksGameplayInput && player.CurrentHealth > 0;
 
+    private WeaponAmmo AmmoFor(WeaponId weapon) => weapon switch
+    {
+        WeaponId.StarterPistol => starterAmmo,
+        WeaponId.HeavyPistol => heavyAmmo,
+        _ => null
+    };
+
     private void RefreshHud()
     {
-        string hint = Magazine != 0 ? "" : Reserve > 0 ? "   R TO RELOAD" : "   FIND AMMO";
-        ammoText.text = $"{WeaponCatalog.Get(EquippedWeapon).Name.ToUpperInvariant()}\nAMMO  {Magazine} / {Reserve}{hint}";
+        string hint = Magazine != 0 ? "" : Reserve > 0 ? "\n[R] RELOAD" : "\nFIND AMMO";
+        ammoText.text = $"{WeaponCatalog.Get(EquippedWeapon).Name.ToUpperInvariant()}\nMAG {Magazine}   RESERVE {Reserve}{hint}";
         kitsText.text = $"HEALTH KITS  {HealthKits}   [E]";
     }
 }

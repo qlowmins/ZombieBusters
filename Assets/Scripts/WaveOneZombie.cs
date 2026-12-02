@@ -12,8 +12,12 @@ public sealed class WaveOneZombie : MonoBehaviour
     [SerializeField, Min(0.1f)] private float windUpSeconds = 0.55f;
     [SerializeField, Min(0.1f)] private float attackRecovery = 1.25f;
     [SerializeField] private bool holdPositionDuringRecovery;
+    [SerializeField, Tooltip("Looping legacy walk clip for this zombie rig.")] private AnimationClip walkingClip;
 
+    private const string WalkingState = "Locomotion Walk";
+    private const float WalkThreshold = 0.08f;
     private static readonly int ColorProperty = Shader.PropertyToID("_Color");
+    private static AudioClip deathClip;
 
     private NavMeshAgent agent;
     private Collider body;
@@ -25,11 +29,19 @@ public sealed class WaveOneZombie : MonoBehaviour
     private float strikeTime;
     private bool alert;
     private bool windingUp;
+    private Animation movementAnimation;
+    private string stationaryState;
+    private bool walking;
 
     public int Health { get; private set; }
 
     private void Awake()
     {
+        if (deathClip == null)
+        {
+            deathClip = Resources.Load<AudioClip>("ZombieDeath");
+        }
+
         Health = startingHealth;
         agent = GetComponent<NavMeshAgent>();
         body = GetComponent<CapsuleCollider>();
@@ -41,6 +53,13 @@ public sealed class WaveOneZombie : MonoBehaviour
         {
             movement.wrapMode = WrapMode.Loop;
             movement.Play();
+            if (walkingClip != null && walkingClip.legacy)
+            {
+                movementAnimation = movement;
+                stationaryState = movement.clip.name;
+                movement.AddClip(walkingClip, WalkingState);
+                movement[WalkingState].wrapMode = WrapMode.Loop;
+            }
         }
     }
 
@@ -116,6 +135,22 @@ public sealed class WaveOneZombie : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        if (movementAnimation == null || Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        bool moving = agent.isOnNavMesh && !agent.isStopped && !windingUp &&
+            agent.velocity.sqrMagnitude > WalkThreshold * WalkThreshold;
+        if (walking != moving)
+        {
+            walking = moving;
+            movementAnimation.CrossFade(walking ? WalkingState : stationaryState, 0.15f);
+        }
+    }
+
     public void TakeDamage(int damage)
     {
         if (damage <= 0 || Health <= 0)
@@ -134,6 +169,10 @@ public sealed class WaveOneZombie : MonoBehaviour
             Bounds bounds = body.bounds;
             Vector3 dropPosition = new Vector3(bounds.center.x, bounds.min.y + 0.45f, bounds.center.z);
             target.DropCoins(dropPosition, CompareTag("enemyBoss") ? 8 : 3);
+            if (deathClip != null)
+            {
+                AudioSource.PlayClipAtPoint(deathClip, transform.position);
+            }
             gameObject.SetActive(false);
             Destroy(gameObject);
         }

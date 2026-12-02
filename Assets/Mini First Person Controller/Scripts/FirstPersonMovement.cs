@@ -57,7 +57,9 @@ void Update()
     void FixedUpdate()
     {
         // Update IsRunning from input.
-        IsRunning = canRun && Input.GetKey(runningKey);
+        bool sprintHeld = Input.GetKey(runningKey) ||
+            (runningKey == KeyCode.LeftShift && Input.GetKey(KeyCode.RightShift));
+        IsRunning = canRun && sprintHeld && speedOverrides.Count == 0;
 
         // Get targetMovingSpeed.
         float targetMovingSpeed = IsRunning ? runSpeed : speed;
