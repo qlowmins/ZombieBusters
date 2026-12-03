@@ -25,6 +25,9 @@ public sealed class GenesisBriefing : MonoBehaviour
     [SerializeField] private TMP_Text cardBody;
     [SerializeField] private Button acknowledgeButton;
     [SerializeField] private ScrollRect cardScroll;
+    [SerializeField] private GameObject doctorDialogueCard;
+    [SerializeField] private TMP_Text doctorDialogueBody;
+    [SerializeField] private Button doctorAcknowledgeButton;
     [SerializeField] private RectTransform researchGallery;
     [SerializeField] private Sprite[] researchImages = System.Array.Empty<Sprite>();
     [SerializeField, TextArea(4, 8)] private string researchNotes;
@@ -38,6 +41,7 @@ public sealed class GenesisBriefing : MonoBehaviour
     private bool wasKinematic;
     private RigidbodyInterpolation bodyInterpolation;
     private Subject cardSubject;
+    private GameObject activeCard;
     private bool readFile;
     private bool spokeToDoctor;
     private bool leaving;
@@ -55,6 +59,11 @@ public sealed class GenesisBriefing : MonoBehaviour
         briefingCard.SetActive(false);
         PopulateResearchGallery();
         acknowledgeButton.onClick.AddListener(Acknowledge);
+        if (doctorDialogueCard != null)
+        {
+            doctorDialogueCard.SetActive(false);
+            doctorAcknowledgeButton.onClick.AddListener(Acknowledge);
+        }
         SetPrompt(string.Empty);
         UpdateChecklist();
     }
@@ -128,19 +137,34 @@ public sealed class GenesisBriefing : MonoBehaviour
         else if (target == Subject.ResearchFile || target == Subject.Doctor)
         {
             cardSubject = target;
-            bool isFile = target == Subject.ResearchFile;
-            cardTitle.text = isFile ? "Research file" : "Dr. Edward Grey";
-            cardBody.text = isFile ? researchNotes : missionBrief;
-            researchGallery.gameObject.SetActive(isFile && researchGallery.childCount > 0);
-            briefingCard.SetActive(true);
+            OpenBriefingCard(target);
             reticle.SetActive(false);
             SetPrompt(string.Empty);
             SetControlsEnabled(false);
-            Canvas.ForceUpdateCanvases();
-            cardScroll.StopMovement();
-            cardScroll.verticalNormalizedPosition = 1f;
-            EventSystem.current.SetSelectedGameObject(acknowledgeButton.gameObject);
         }
+    }
+
+    private void OpenBriefingCard(Subject target)
+    {
+        if (target == Subject.Doctor && doctorDialogueCard != null)
+        {
+            activeCard = doctorDialogueCard;
+            doctorDialogueBody.text = missionBrief;
+            activeCard.SetActive(true);
+            EventSystem.current.SetSelectedGameObject(doctorAcknowledgeButton.gameObject);
+            return;
+        }
+
+        bool isFile = target == Subject.ResearchFile;
+        activeCard = briefingCard;
+        cardTitle.text = isFile ? "Research file" : "Dr. Edward Grey";
+        cardBody.text = isFile ? researchNotes : missionBrief;
+        researchGallery.gameObject.SetActive(isFile && researchGallery.childCount > 0);
+        activeCard.SetActive(true);
+        Canvas.ForceUpdateCanvases();
+        cardScroll.StopMovement();
+        cardScroll.verticalNormalizedPosition = 1f;
+        EventSystem.current.SetSelectedGameObject(acknowledgeButton.gameObject);
     }
 
     private void Acknowledge()
@@ -153,7 +177,8 @@ public sealed class GenesisBriefing : MonoBehaviour
         readFile |= cardSubject == Subject.ResearchFile;
         spokeToDoctor |= cardSubject == Subject.Doctor;
         cardSubject = Subject.None;
-        briefingCard.SetActive(false);
+        activeCard.SetActive(false);
+        activeCard = null;
         EventSystem.current.SetSelectedGameObject(null);
         SetControlsEnabled(true);
         UpdateChecklist();
