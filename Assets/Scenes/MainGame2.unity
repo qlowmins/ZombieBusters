@@ -1274,7 +1274,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 18, y: -15}
-  m_SizeDelta: {x: 312, y: 119}
+  m_SizeDelta: {x: 350, y: 136}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &153331031
 MonoBehaviour:
@@ -1323,8 +1323,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 29
-  m_fontSizeBase: 29
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3034,7 +3034,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 36, y: -32}
-  m_SizeDelta: {x: 386, y: 62}
+  m_SizeDelta: {x: 354, y: 62}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &362916432
 MonoBehaviour:
@@ -10623,7 +10623,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1366613007
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12306,6 +12306,8 @@ MonoBehaviour:
   gunMesh: {fileID: 1869786077}
   heavyPistolMesh: {fileID: 3970777539395967273, guid: ca1c64f7c147fb0479f9ef03e264a372, type: 3}
   heavyPistolMaterial: {fileID: 2100000, guid: afdf30d8614b11d41a6337e2484e3570, type: 2}
+  shotgunMesh: {fileID: 3744501094556469539, guid: f62f7dc06bd890d4aab43b8fd635fe02, type: 3}
+  shotgunMaterial: {fileID: 2100000, guid: 0c24ff3f078566f4d9d83ee8bd6a3f72, type: 2}
 --- !u!20 &1541996315 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 20437472682476688, guid: 11aaea5348574644a9eb4f4504fcce3f, type: 3}
@@ -13979,7 +13981,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1823799721
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15401,7 +15403,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -36, y: 32}
-  m_SizeDelta: {x: 348, y: 148}
+  m_SizeDelta: {x: 386, y: 168}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &1987526282
 MonoBehaviour:
@@ -16455,7 +16457,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2124220705
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16617,7 +16619,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5100000001
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16710,7 +16712,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 18, y: -12}
-  m_SizeDelta: {x: 350, y: 39}
+  m_SizeDelta: {x: 318, y: 39}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5100000006
 MonoBehaviour:
@@ -16847,11 +16849,11 @@ RectTransform:
   - {fileID: 5200000022}
   m_Father: {fileID: 797065453}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 230}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -32}
   m_SizeDelta: {x: 824, y: 158}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!225 &5200000002
 CanvasGroup:
   m_ObjectHideFlags: 0

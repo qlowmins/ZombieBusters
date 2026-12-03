@@ -24,6 +24,13 @@ public sealed class WeaponStore : MonoBehaviour
     [SerializeField] private TMP_Text starterUpgradeLabel;
     [SerializeField] private Button upgradeHeavy;
     [SerializeField] private TMP_Text heavyUpgradeLabel;
+    [SerializeField] private TMP_Text shotgunStats;
+    [SerializeField] private Button buyShotgun;
+    [SerializeField] private TMP_Text shotgunBuyLabel;
+    [SerializeField] private Button equipShotgun;
+    [SerializeField] private TMP_Text shotgunEquipLabel;
+    [SerializeField] private Button upgradeShotgun;
+    [SerializeField] private TMP_Text shotgunUpgradeLabel;
     [SerializeField] private bool nextWave;
 
     public bool IsOpen => panel.activeSelf;
@@ -34,11 +41,14 @@ public sealed class WeaponStore : MonoBehaviour
         panel.SetActive(false);
         if (openButton != null) openButton.onClick.AddListener(Open);
         backButton.onClick.AddListener(Close);
-        buyHeavy.onClick.AddListener(BuyHeavyPistol);
+        buyHeavy.onClick.AddListener(() => Buy(WeaponId.HeavyPistol));
+        buyShotgun.onClick.AddListener(() => Buy(WeaponId.Shotgun));
         equipStarter.onClick.AddListener(() => Equip(WeaponId.StarterPistol));
         equipHeavy.onClick.AddListener(() => Equip(WeaponId.HeavyPistol));
+        equipShotgun.onClick.AddListener(() => Equip(WeaponId.Shotgun));
         upgradeStarter.onClick.AddListener(() => BuyUpgrade(WeaponId.StarterPistol));
         upgradeHeavy.onClick.AddListener(() => BuyUpgrade(WeaponId.HeavyPistol));
+        upgradeShotgun.onClick.AddListener(() => BuyUpgrade(WeaponId.Shotgun));
         Refresh();
     }
 
@@ -67,15 +77,16 @@ public sealed class WeaponStore : MonoBehaviour
         Closed?.Invoke();
     }
 
-    private void BuyHeavyPistol()
+    private void Buy(WeaponId weapon)
     {
-        if (WeaponProfile.TryBuyHeavyPistol())
+        WeaponSpec spec = WeaponCatalog.Get(weapon);
+        if (WeaponProfile.TryBuy(weapon))
         {
-            feedback.text = "Heavy Pistol purchased.";
+            feedback.text = $"{spec.Name} purchased.";
         }
-        else if (!WeaponProfile.Owns(WeaponId.HeavyPistol))
+        else if (!WeaponProfile.Owns(weapon))
         {
-            int shortfall = WeaponCatalog.Get(WeaponId.HeavyPistol).Price - WeaponProfile.BankedCoins;
+            int shortfall = spec.Price - WeaponProfile.BankedCoins;
             feedback.text = shortfall > 0
                 ? $"Insufficient funds. You need {shortfall} more {(shortfall == 1 ? "coin" : "coins")}."
                 : "Could not save purchase. Try again.";
@@ -119,15 +130,24 @@ public sealed class WeaponStore : MonoBehaviour
     private void Refresh()
     {
         balance.text = $"BANKED COINS   {WeaponProfile.BankedCoins}";
-        bool heavyOwned = WeaponProfile.Owns(WeaponId.HeavyPistol);
-        buyHeavy.interactable = !heavyOwned;
-        buyLabel.text = heavyOwned ? "Owned" : "Buy";
+        SetBuyState(WeaponId.HeavyPistol, buyHeavy, buyLabel);
+        SetBuyState(WeaponId.Shotgun, buyShotgun, shotgunBuyLabel);
         SetEquipState(WeaponId.StarterPistol, equipStarter, starterEquipLabel);
         SetEquipState(WeaponId.HeavyPistol, equipHeavy, heavyEquipLabel);
+        SetEquipState(WeaponId.Shotgun, equipShotgun, shotgunEquipLabel);
         starterStats.text = Describe(WeaponId.StarterPistol);
         heavyStats.text = Describe(WeaponId.HeavyPistol);
+        shotgunStats.text = Describe(WeaponId.Shotgun);
         SetUpgradeState(WeaponId.StarterPistol, upgradeStarter, starterUpgradeLabel);
         SetUpgradeState(WeaponId.HeavyPistol, upgradeHeavy, heavyUpgradeLabel);
+        SetUpgradeState(WeaponId.Shotgun, upgradeShotgun, shotgunUpgradeLabel);
+    }
+
+    private static void SetBuyState(WeaponId weapon, Button button, TMP_Text label)
+    {
+        bool owned = WeaponProfile.Owns(weapon);
+        button.interactable = !owned;
+        label.text = owned ? "Owned" : "Buy";
     }
 
     private static void SetEquipState(WeaponId weapon, Button button, TMP_Text label)
@@ -143,9 +163,10 @@ public sealed class WeaponStore : MonoBehaviour
         WeaponSpec spec = WeaponCatalog.Get(weapon);
         bool owned = WeaponProfile.Owns(weapon);
         bool upgraded = WeaponProfile.IsUpgraded(weapon);
+        string bonus = spec.Pellets > 1 ? $"+{spec.UpgradeDamageBonus}/pellet" : $"+{spec.UpgradeDamageBonus} Damage";
         button.interactable = owned && !upgraded;
         label.text = upgraded ? "Damage Upgraded"
-            : owned ? $"+{spec.UpgradeDamageBonus} Damage  /  {spec.UpgradePrice} Coins"
+            : owned ? $"{bonus}  /  {spec.UpgradePrice} Coins"
             : "Damage Upgrade Locked";
     }
 
@@ -153,6 +174,8 @@ public sealed class WeaponStore : MonoBehaviour
     {
         WeaponSpec spec = WeaponCatalog.Get(weapon);
         string price = spec.Price == 0 ? "Free" : $"{spec.Price} coins";
-        return $"Price<pos=62%>{price}\nDamage<pos=62%>{WeaponProfile.Damage(weapon)}\nMagazine<pos=62%>{spec.MagazineSize}\nStarting reserve<pos=62%>{spec.StartingReserve}";
+        int damage = WeaponProfile.Damage(weapon);
+        string damageText = spec.Pellets > 1 ? $"{spec.Pellets} x {damage}" : damage.ToString();
+        return $"Price<pos=62%>{price}\nDamage<pos=62%>{damageText}\nMagazine<pos=62%>{spec.MagazineSize}\nStarting reserve<pos=62%>{spec.StartingReserve}";
     }
 }

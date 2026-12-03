@@ -13,9 +13,10 @@ Credits for third-party assets referenced by the enabled Unity build scenes or b
 - **Genesis Lab equipment** uses the bench drawer module, freezer, upright microscope, and biosafety cabinet from *Science Laboratory and Cleanroom* by 3DAssets.dev. The models were converted to FBX and fitted to the lab. The publisher marks the models as AI-generated and releases them under CC0 1.0. [Source pack](https://3dassets.dev/packs/science-laboratory-and-cleanroom) · [Publisher's model page](https://3dassets.dev/assets/science-laboratory-and-cleanroom-laborat-fe14c4c6-starter-scene) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Genesis Lab concrete** uses *Concrete 034* color and OpenGL normal maps by ambientCG, CC0 1.0. [ambientCG](https://ambientcg.com/view?id=Concrete034)
 - **Wave 3 abandoned mine** uses selected FBX meshes, diffuse textures, and normal maps from *Mines and Cave Modular Set* by Loafbrr, CC0 1.0. [itch.io](https://loafbrr.itch.io/mines-and-cave-set) · [OpenGameArt](https://opengameart.org/content/mines-and-cave-set) · [Bundled source notice](Assets/Prefabs/Wave3/AbandonedMine/Third%20Party%20Notice.txt)
-- **Rescue yard shed and props** use the corrugated shed, oil drum, pallet, and concrete barricade from *3D Retro Shacks Shanties Sheds & Gantries* by chilly_durango, CC0 1.0. [Source pack](https://chilly-durango.itch.io/3dretroshacks)
+- **Rescue yard concrete barricade** uses the barricade from *3D Retro Shacks Shanties Sheds & Gantries* by chilly_durango, CC0 1.0. [Source pack](https://chilly-durango.itch.io/3dretroshacks)
 - **Rescue yard fence and gate** use selected meshes and textures from *Chainlink Fence Modular Kit* by Loafbrr, CC0 1.0. [Source pack](https://opengameart.org/content/chainlink-fence-modular-kit)
 - **Rescue yard wreck** uses the burnt-out car from EH98's *Low Poly Post-Apocalyptic City* free sampler. The source license permits modification and commercial game use. [Source sampler](https://eh98.itch.io/low-poly-post-apocalyptic-city-free-sample)
+- **Rescue factory courtyard** uses both factory buildings, the gantry, props, concrete floor modules, and industrial night skybox from *Abandoned Factory (Lite)* by Tirgames assets under the Standard Unity Asset Store EULA. [Unity Asset Store](https://assetstore.unity.com/packages/3d/props/industrial/abandoned-factory-lite-62597)
 - **Russian Buildings Pack** by MadMedicSoft supplies buildings and textures for Waves 1 and 2. [Unity Asset Store](https://assetstore.unity.com/packages/3d/environments/urban/russian-buildings-pack-113375)
 - **Brick House** by Aerolife supplies a house model for Waves 1 and 2. [Unity Asset Store](https://assetstore.unity.com/packages/3d/environments/urban/brick-house-74214)
 - **Realistic Tree 9 [Rainbow Tree]** by Pixel Games supplies the `Tree9` terrain trees. [Unity Asset Store](https://assetstore.unity.com/packages/3d/vegetation/trees/realistic-tree-9-rainbow-tree-54622)
@@ -46,7 +47,7 @@ These assets are referenced by the game, but the creator or original source coul
 | --- | --- |
 | Rescue helicopter | *MH-6 Little Bird* mesh and textures from the supplied `mh-6-little-bird-low-poly.zip` archive. The model was converted to Unity meshes with separate rotors. |
 | Village and medieval scenery | `VillagePack` houses, fence, and well. The log, stone, and timber houses in `Medieval houses`. The barrel, bowl, boxes, buckets, coach, and roof ledge in `Medival house`. |
-| Weapon models | `pistol2.fbx` and `pistol4.fbx` and their textures from the `Low Poly Guns` import. |
+| Weapon models | `pistol2.fbx`, `pistol4.fbx`, `shotgun1.fbx`, and their textures from the `Low Poly Guns` import. |
 | DNA canister | `capsulas_energia.fbx` and its `vessel materials` textures. |
 | Terrain textures | `grass.jpg`, `grass2.png`, `rock.jpg`, `soil.jpg`, and `soil2.jpg`. |
 | HUD icons | `healthIcon.png` and `capsuleImage2.png`. |

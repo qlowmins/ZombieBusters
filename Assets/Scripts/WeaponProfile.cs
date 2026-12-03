@@ -12,6 +12,8 @@ public static class WeaponProfile
         public WeaponId equipped;
         public bool starterPistolUpgraded;
         public bool heavyPistolUpgraded;
+        public bool shotgunOwned;
+        public bool shotgunUpgraded;
 
         public SaveData Copy() => (SaveData)MemberwiseClone();
     }
@@ -23,30 +25,42 @@ public static class WeaponProfile
     public static int BankedCoins => Profile.bankedCoins;
     public static WeaponId Equipped => Profile.equipped;
 
-    public static bool Owns(WeaponId weapon)
-    {
-        return weapon == WeaponId.StarterPistol || (weapon == WeaponId.HeavyPistol && Profile.heavyPistolOwned);
-    }
+    public static bool Owns(WeaponId weapon) => Owns(Profile, weapon);
 
-    public static bool TryBuyHeavyPistol()
+    private static bool Owns(SaveData saved, WeaponId weapon) => weapon switch
     {
-        int price = WeaponCatalog.Get(WeaponId.HeavyPistol).Price;
-        if (Profile.heavyPistolOwned || Profile.bankedCoins < price)
+        WeaponId.StarterPistol => true,
+        WeaponId.HeavyPistol => saved.heavyPistolOwned,
+        WeaponId.Shotgun => saved.shotgunOwned,
+        _ => false
+    };
+
+    public static bool TryBuy(WeaponId weapon)
+    {
+        int price = WeaponCatalog.Get(weapon).Price;
+        if (price == 0 || Owns(weapon) || BankedCoins < price)
         {
             return false;
         }
 
         SaveData updated = Profile.Copy();
         updated.bankedCoins -= price;
-        updated.heavyPistolOwned = true;
+        switch (weapon)
+        {
+            case WeaponId.HeavyPistol: updated.heavyPistolOwned = true; break;
+            case WeaponId.Shotgun: updated.shotgunOwned = true; break;
+            default: return false;
+        }
         return TrySave(updated);
     }
 
-    public static bool IsUpgraded(WeaponId weapon)
+    public static bool IsUpgraded(WeaponId weapon) => weapon switch
     {
-        return weapon == WeaponId.StarterPistol ? Profile.starterPistolUpgraded
-            : weapon == WeaponId.HeavyPistol && Profile.heavyPistolUpgraded;
-    }
+        WeaponId.StarterPistol => Profile.starterPistolUpgraded,
+        WeaponId.HeavyPistol => Profile.heavyPistolUpgraded,
+        WeaponId.Shotgun => Profile.shotgunUpgraded,
+        _ => false
+    };
 
     public static int Damage(WeaponId weapon)
     {
@@ -69,13 +83,11 @@ public static class WeaponProfile
 
         SaveData updated = Profile.Copy();
         updated.bankedCoins -= price;
-        if (weapon == WeaponId.StarterPistol)
+        switch (weapon)
         {
-            updated.starterPistolUpgraded = true;
-        }
-        else
-        {
-            updated.heavyPistolUpgraded = true;
+            case WeaponId.StarterPistol: updated.starterPistolUpgraded = true; break;
+            case WeaponId.HeavyPistol: updated.heavyPistolUpgraded = true; break;
+            case WeaponId.Shotgun: updated.shotgunUpgraded = true; break;
         }
         return TrySave(updated);
     }
@@ -133,7 +145,7 @@ public static class WeaponProfile
                 if (saved != null)
                 {
                     saved.bankedCoins = Mathf.Max(0, saved.bankedCoins);
-                    if (saved.equipped != WeaponId.HeavyPistol || !saved.heavyPistolOwned)
+                    if (!Owns(saved, saved.equipped))
                     {
                         saved.equipped = WeaponId.StarterPistol;
                     }

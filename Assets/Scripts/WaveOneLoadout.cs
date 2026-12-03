@@ -29,6 +29,7 @@ public sealed class WaveOneLoadout : MonoBehaviour
 
     private WeaponAmmo starterAmmo;
     private WeaponAmmo heavyAmmo;
+    private WeaponAmmo shotgunAmmo;
     private WeaponAmmo ActiveAmmo => AmmoFor(EquippedWeapon);
 
     public event Action<WeaponId> WeaponSwitched;
@@ -48,6 +49,10 @@ public sealed class WaveOneLoadout : MonoBehaviour
         {
             heavyAmmo = new WeaponAmmo(WeaponId.HeavyPistol);
         }
+        if (WeaponProfile.Owns(WeaponId.Shotgun))
+        {
+            shotgunAmmo = new WeaponAmmo(WeaponId.Shotgun);
+        }
         RefreshHud();
     }
 
@@ -60,6 +65,10 @@ public sealed class WaveOneLoadout : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             TrySwitchWeapon(WeaponId.HeavyPistol);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            TrySwitchWeapon(WeaponId.Shotgun);
         }
         if (Input.GetKeyDown(KeyCode.R))
         {
@@ -149,13 +158,15 @@ public sealed class WaveOneLoadout : MonoBehaviour
     {
         WeaponId.StarterPistol => starterAmmo,
         WeaponId.HeavyPistol => heavyAmmo,
+        WeaponId.Shotgun => shotgunAmmo,
         _ => null
     };
 
     private void RefreshHud()
     {
+        WeaponSpec weapon = WeaponCatalog.Get(EquippedWeapon);
         string hint = Magazine != 0 ? "" : Reserve > 0 ? "\n[R] RELOAD" : "\nFIND AMMO";
-        ammoText.text = $"{WeaponCatalog.Get(EquippedWeapon).Name.ToUpperInvariant()}\nMAG {Magazine}   RESERVE {Reserve}{hint}";
+        ammoText.text = $"<b>{weapon.Name.ToUpperInvariant()}</b>\nMAGAZINE  {Magazine} / {weapon.MagazineSize}\nRESERVE  {Reserve}{hint}";
         kitsText.text = $"HEALTH KITS  {HealthKits}   [E]";
     }
 }

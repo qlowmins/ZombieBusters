@@ -2495,7 +2495,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=39><color=#A8F026><b>CONTROLS</b></color></size>\n\n<b>WASD</b><pos=207>Move\n<b>Mouse</b><pos=207>Look and aim\n<b>Space</b><pos=207>Jump\n<b>Ctrl</b><pos=207>Crouch\n<b>Shift</b><pos=207>Sprint\n<b>Left click</b><pos=207>Shoot\n<b>Touch items</b><pos=207>Pick them up\n<b>R</b><pos=207>Reload\n<b>E</b><pos=207>Use a health kit\n<b>Esc</b><pos=207>Pause"
+  m_text: "<size=39><color=#A8F026><b>CONTROLS</b></color></size>\n\n<b>WASD</b><pos=207>Move\n<b>Mouse</b><pos=207>Look and aim\n<b>Space</b><pos=207>Jump\n<b>Ctrl</b><pos=207>Crouch\n<b>Shift</b><pos=207>Sprint\n<b>Left click</b><pos=207>Shoot\n<b>Touch items</b><pos=207>Pick them up\n<b>1 / 2 / 3</b><pos=207>Switch owned weapons\n<b>R</b><pos=207>Reload\n<b>E</b><pos=207>Use a health kit\n<b>Esc</b><pos=207>Pause"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2522,8 +2522,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33
-  m_fontSizeBase: 33
+  m_fontSize: 29
+  m_fontSizeBase: 29
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

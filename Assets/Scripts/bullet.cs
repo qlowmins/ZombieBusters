@@ -11,11 +11,16 @@ public class bullet : MonoBehaviour
     [SerializeField] private MeshFilter gunMesh;
     [SerializeField] private Mesh heavyPistolMesh;
     [SerializeField] private Material heavyPistolMaterial;
+    [SerializeField] private Mesh shotgunMesh;
+    [SerializeField] private Material shotgunMaterial;
 
     private float hideTracerAt;
+    private float nextShotgunShot;
     private Mesh starterPistolMesh;
     private Material starterPistolMaterial;
     private MeshRenderer gunRenderer;
+    private Vector3 pistolPosition;
+    private Vector3 pistolScale;
 
     private void Start()
     {
@@ -24,6 +29,8 @@ public class bullet : MonoBehaviour
             gunRenderer = gunMesh.GetComponent<MeshRenderer>();
             starterPistolMesh = gunMesh.sharedMesh;
             starterPistolMaterial = gunRenderer.sharedMaterial;
+            pistolPosition = gunMesh.transform.localPosition;
+            pistolScale = gunMesh.transform.localScale;
             loadout.WeaponSwitched += ShowWeapon;
             ShowWeapon(loadout.EquippedWeapon);
         }
@@ -39,9 +46,24 @@ public class bullet : MonoBehaviour
 
     private void ShowWeapon(WeaponId weapon)
     {
-        bool heavy = weapon == WeaponId.HeavyPistol;
-        gunMesh.sharedMesh = heavy ? heavyPistolMesh : starterPistolMesh;
-        gunRenderer.sharedMaterial = heavy ? heavyPistolMaterial : starterPistolMaterial;
+        bool shotgun = weapon == WeaponId.Shotgun;
+        gunMesh.transform.localPosition = shotgun ? pistolPosition + new Vector3(0f, 0f, 0.65f) : pistolPosition;
+        gunMesh.transform.localScale = shotgun ? pistolScale * 0.65f : pistolScale;
+        switch (weapon)
+        {
+            case WeaponId.HeavyPistol:
+                gunMesh.sharedMesh = heavyPistolMesh;
+                gunRenderer.sharedMaterial = heavyPistolMaterial;
+                break;
+            case WeaponId.Shotgun:
+                gunMesh.sharedMesh = shotgunMesh;
+                gunRenderer.sharedMaterial = shotgunMaterial;
+                break;
+            default:
+                gunMesh.sharedMesh = starterPistolMesh;
+                gunRenderer.sharedMaterial = starterPistolMaterial;
+                break;
+        }
     }
 
     private void Update()
@@ -70,19 +92,29 @@ public class bullet : MonoBehaviour
             return true;
         }
 
-        if (!loadout.TrySpendRound())
+        WeaponSpec spec = WeaponCatalog.Get(loadout.EquippedWeapon);
+        bool shotgun = spec.Pellets > 1;
+        if ((shotgun && Time.time < nextShotgunShot) || !loadout.TrySpendRound())
         {
             return false;
         }
 
-        var aim = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-        const float range = 80f;
-        Vector3 end = aim.GetPoint(range);
-        if (Physics.Raycast(aim, out RaycastHit hit, range, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        Ray aim = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        float range = shotgun ? 24f : 80f;
+        int damage = loadout.ShotDamage;
+        Vector3 end = Hit(aim, range, damage);
+        if (shotgun)
         {
-            end = hit.point;
-            hit.collider.GetComponentInParent<WaveOneZombie>()?.TakeDamage(loadout.ShotDamage);
-            hit.collider.GetComponentInParent<Widowmayer>()?.TakeDamage(loadout.ShotDamage);
+            nextShotgunShot = Time.time + 0.65f;
+            Transform cameraTransform = aimCamera.transform;
+            int outerPellets = spec.Pellets - 1;
+            const float spread = 0.06f;
+            for (int i = 0; i < outerPellets; i++)
+            {
+                float angle = i * (2f * Mathf.PI / outerPellets);
+                Vector3 offset = cameraTransform.right * Mathf.Cos(angle) + cameraTransform.up * Mathf.Sin(angle);
+                Hit(new Ray(aim.origin, aim.direction + offset * spread), range, damage);
+            }
         }
 
         tracer.SetPosition(0, aimCamera.ViewportToWorldPoint(new Vector3(0.36f, 0.38f, 0.65f)));
@@ -90,5 +122,17 @@ public class bullet : MonoBehaviour
         tracer.enabled = true;
         hideTracerAt = Time.time + 0.06f;
         return true;
+    }
+
+    private static Vector3 Hit(Ray aim, float range, int damage)
+    {
+        if (!Physics.Raycast(aim, out RaycastHit hit, range, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            return aim.GetPoint(range);
+        }
+
+        hit.collider.GetComponentInParent<WaveOneZombie>()?.TakeDamage(damage);
+        hit.collider.GetComponentInParent<Widowmayer>()?.TakeDamage(damage);
+        return hit.point;
     }
 }
