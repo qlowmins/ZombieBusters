@@ -13,8 +13,11 @@ public sealed class WaveOneZombie : MonoBehaviour
     [SerializeField, Min(0.1f)] private float attackRecovery = 1.25f;
     [SerializeField] private bool holdPositionDuringRecovery;
     [SerializeField, Tooltip("Looping legacy walk clip for this zombie rig.")] private AnimationClip walkingClip;
+    [SerializeField, Tooltip("Legacy strike clip with contact at 60% of its duration.")] private AnimationClip attackClip;
 
     private const string WalkingState = "Locomotion Walk";
+    private const string AttackState = "Melee Strike";
+    private const float AttackContact = 0.6f;
     private const float WalkThreshold = 0.08f;
     private static readonly int ColorProperty = Shader.PropertyToID("_Color");
     private static AudioClip deathClip;
@@ -30,8 +33,11 @@ public sealed class WaveOneZombie : MonoBehaviour
     private bool alert;
     private bool windingUp;
     private Animation movementAnimation;
+    private AnimationState walkAnimation;
+    private AnimationState strikeAnimation;
     private string stationaryState;
-    private bool walking;
+    private string animationState;
+    private float attackAnimationEnd;
 
     public int Health { get; private set; }
 
@@ -51,14 +57,23 @@ public sealed class WaveOneZombie : MonoBehaviour
 
         if (TryGetComponent(out Animation movement) && movement.clip != null)
         {
+            movementAnimation = movement;
+            stationaryState = movement.clip.name;
+            animationState = stationaryState;
             movement.wrapMode = WrapMode.Loop;
             movement.Play();
             if (walkingClip != null && walkingClip.legacy)
             {
-                movementAnimation = movement;
-                stationaryState = movement.clip.name;
                 movement.AddClip(walkingClip, WalkingState);
-                movement[WalkingState].wrapMode = WrapMode.Loop;
+                walkAnimation = movement[WalkingState];
+                walkAnimation.wrapMode = WrapMode.Loop;
+            }
+            if (attackClip != null && attackClip.legacy)
+            {
+                movement.AddClip(attackClip, AttackState);
+                strikeAnimation = movement[AttackState];
+                strikeAnimation.wrapMode = WrapMode.ClampForever;
+                strikeAnimation.speed = attackClip.length * AttackContact / windUpSeconds;
             }
         }
     }
@@ -74,6 +89,7 @@ public sealed class WaveOneZombie : MonoBehaviour
         {
             agent.isStopped = true;
             SetWindUp(false);
+            attackAnimationEnd = 0f;
             return;
         }
 
@@ -142,12 +158,23 @@ public sealed class WaveOneZombie : MonoBehaviour
             return;
         }
 
-        bool moving = agent.isOnNavMesh && !agent.isStopped && !windingUp &&
-            agent.velocity.sqrMagnitude > WalkThreshold * WalkThreshold;
-        if (walking != moving)
+        float speed = agent.isOnNavMesh && !agent.isStopped ? agent.velocity.magnitude : 0f;
+        bool moving = !windingUp && speed > WalkThreshold;
+        string nextState = stationaryState;
+        if (strikeAnimation != null && (windingUp || (!moving && Time.time < attackAnimationEnd)))
         {
-            walking = moving;
-            movementAnimation.CrossFade(walking ? WalkingState : stationaryState, 0.15f);
+            nextState = AttackState;
+        }
+        else if (walkAnimation != null && moving)
+        {
+            walkAnimation.speed = Mathf.Clamp(speed / agent.speed, 0.25f, 1.5f);
+            nextState = WalkingState;
+        }
+
+        if (animationState != nextState)
+        {
+            animationState = nextState;
+            movementAnimation.CrossFade(nextState, 0.12f);
         }
     }
 
@@ -207,6 +234,12 @@ public sealed class WaveOneZombie : MonoBehaviour
         }
 
         windingUp = enabled;
+        if (enabled && strikeAnimation != null)
+        {
+            strikeAnimation.time = 0f;
+            attackAnimationEnd = Time.time + strikeAnimation.length / strikeAnimation.speed;
+        }
+
         tint.SetColor(ColorProperty, new Color(1f, 0.42f, 0.22f));
         foreach (Renderer part in visibleParts)
         {

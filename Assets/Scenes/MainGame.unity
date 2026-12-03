@@ -994,7 +994,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &82453177
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1455,7 +1456,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &108621604
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1910,7 +1912,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &149823678
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -2328,7 +2331,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &163732374
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -4945,7 +4949,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &367993331
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7381,7 +7386,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &560903352
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7866,7 +7872,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &602255868
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -8189,7 +8196,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &611123580
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -10158,7 +10166,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &747312778
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -12178,7 +12187,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &925811735
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -12875,7 +12885,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &956430276
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -20041,7 +20052,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 8e0f0d1a447a0414fb12093669138ff7, type: 2}
+  attackClip: {fileID: 7400000, guid: abb45900ffb98464ea9bb800581b0bf6, type: 2}
 --- !u!195 &1746433905
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -21211,7 +21223,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &1870367328
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -22319,7 +22332,8 @@ MonoBehaviour:
   windUpSeconds: 0.55
   attackRecovery: 1.25
   holdPositionDuringRecovery: 0
-  walkingClip: {fileID: 0}
+  walkingClip: {fileID: 7400000, guid: 9e3a12c78962e4042bf3d7ccb0ca9249, type: 2}
+  attackClip: {fileID: 7400000, guid: e2ea1029d5cc64e43820be3dff862217, type: 2}
 --- !u!195 &1923394332
 NavMeshAgent:
   m_ObjectHideFlags: 0
