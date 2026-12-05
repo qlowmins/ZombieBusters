@@ -28,6 +28,9 @@ public sealed class GenesisBriefing : MonoBehaviour
     [SerializeField] private GameObject doctorDialogueCard;
     [SerializeField] private TMP_Text doctorDialogueBody;
     [SerializeField] private Button doctorAcknowledgeButton;
+    [SerializeField] private TMP_Text doctorAcknowledgeLabel;
+    [SerializeField] private GameObject fieldWatchPicture;
+    [SerializeField, TextArea] private string fieldWatchHandoff;
     [SerializeField] private RectTransform researchGallery;
     [SerializeField] private Sprite[] researchImages = System.Array.Empty<Sprite>();
     [SerializeField, TextArea(4, 8)] private string researchNotes;
@@ -42,6 +45,7 @@ public sealed class GenesisBriefing : MonoBehaviour
     private RigidbodyInterpolation bodyInterpolation;
     private Subject cardSubject;
     private GameObject activeCard;
+    private int fieldWatchRevealFrame = -1;
     private bool readFile;
     private bool spokeToDoctor;
     private bool leaving;
@@ -149,7 +153,9 @@ public sealed class GenesisBriefing : MonoBehaviour
         if (target == Subject.Doctor && doctorDialogueCard != null)
         {
             activeCard = doctorDialogueCard;
-            doctorDialogueBody.text = missionBrief;
+            fieldWatchPicture.SetActive(false);
+            doctorDialogueBody.text = fieldWatchHandoff;
+            doctorAcknowledgeLabel.text = "Continue  [E]";
             activeCard.SetActive(true);
             EventSystem.current.SetSelectedGameObject(doctorAcknowledgeButton.gameObject);
             return;
@@ -157,7 +163,7 @@ public sealed class GenesisBriefing : MonoBehaviour
 
         bool isFile = target == Subject.ResearchFile;
         activeCard = briefingCard;
-        cardTitle.text = isFile ? "Confidential research file" : "Dr. Edward Grey";
+        cardTitle.text = isFile ? "Confidential research file" : "Dr. Edward Grey:";
         cardBody.text = isFile ? researchNotes : missionBrief;
         researchGallery.gameObject.SetActive(isFile && researchGallery.childCount > 0);
         activeCard.SetActive(true);
@@ -169,8 +175,18 @@ public sealed class GenesisBriefing : MonoBehaviour
 
     private void Acknowledge()
     {
-        if (cardSubject == Subject.None)
+        if (cardSubject == Subject.None || Time.frameCount == fieldWatchRevealFrame)
         {
+            return;
+        }
+
+        if (cardSubject == Subject.Doctor && activeCard == doctorDialogueCard && !fieldWatchPicture.activeSelf)
+        {
+            // Enter can also submit the selected button in this frame.
+            fieldWatchRevealFrame = Time.frameCount;
+            fieldWatchPicture.SetActive(true);
+            doctorDialogueBody.text = missionBrief;
+            doctorAcknowledgeLabel.text = "Done  [E]";
             return;
         }
 
