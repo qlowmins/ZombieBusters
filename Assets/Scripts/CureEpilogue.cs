@@ -19,9 +19,16 @@ public sealed class CureEpilogue : MonoBehaviour
     [SerializeField] private TMP_Text captionTitle;
     [SerializeField] private TMP_Text caption;
     [SerializeField] private Button continueButton;
-    private const float IntakeSeconds = 5.5f;
+    private const float IntakeMoveSeconds = 5.5f;
+    private const float ReassuranceSeconds = 6f;
+    private const float FindingsSeconds = 9f;
+    private const float RestSeconds = 6f;
     private const float TrialMoveSeconds = 7f;
+    private const string Reassurance = "Ryder! I honestly thought we were going to lose you back there. I'm glad you made it out alive.";
+    private const string Findings = "At least you managed to recover some DNA samples. These findings could be more important than we initially thought. Those mutated specimens are something we've never encountered before.";
+    private const string Rest = "We'll need to investigate this further. For now, get some rest. You've done enough.";
     private float startedAt;
+    private int debriefLine;
     private bool trialStarted;
     private bool leaving;
 
@@ -33,15 +40,29 @@ public sealed class CureEpilogue : MonoBehaviour
         continueButton.gameObject.SetActive(false);
         continueButton.onClick.AddListener(ContinueToWinner);
         trialLighting.SetActive(false);
+        captionTitle.text = "Back at Genesis";
+        ShowDebriefLine(Reassurance);
         FrameShot(intakeStart, intakeEnd, 0f);
     }
 
     private void Update()
     {
         float elapsed = Time.unscaledTime - startedAt;
-        if (elapsed < IntakeSeconds)
+        const float restStartsAt = ReassuranceSeconds + FindingsSeconds;
+        const float trialStartsAt = restStartsAt + RestSeconds;
+        if (elapsed < trialStartsAt)
         {
-            FrameShot(intakeStart, intakeEnd, elapsed / IntakeSeconds);
+            FrameShot(intakeStart, intakeEnd, elapsed / IntakeMoveSeconds);
+            if (elapsed >= restStartsAt && debriefLine < 2)
+            {
+                debriefLine = 2;
+                ShowDebriefLine(Rest);
+            }
+            else if (elapsed >= ReassuranceSeconds && debriefLine == 0)
+            {
+                debriefLine = 1;
+                ShowDebriefLine(Findings);
+            }
             return;
         }
 
@@ -55,7 +76,7 @@ public sealed class CureEpilogue : MonoBehaviour
             continueButton.gameObject.SetActive(true);
         }
 
-        float trialElapsed = elapsed - IntakeSeconds;
+        float trialElapsed = elapsed - trialStartsAt;
         FrameShot(trialStart, trialEnd, trialElapsed / TrialMoveSeconds);
         greyReach.SampleAnimation(greyRig, Mathf.Min(trialElapsed, greyReach.length));
         assistantReach.SampleAnimation(assistantRig, Mathf.Min(trialElapsed, assistantReach.length));
@@ -63,6 +84,11 @@ public sealed class CureEpilogue : MonoBehaviour
         {
             ContinueToWinner();
         }
+    }
+
+    private void ShowDebriefLine(string line)
+    {
+        caption.text = "<b>Dr. Grey</b>  " + line;
     }
 
     private void FrameShot(Transform start, Transform end, float progress)
