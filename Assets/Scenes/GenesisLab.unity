@@ -415,7 +415,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1115, y: 621}
+  m_SizeDelta: {x: 1115, y: 749}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &76900488
 MonoBehaviour:
@@ -806,7 +806,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 187}
+  m_AnchoredPosition: {x: 0, y: 251}
   m_SizeDelta: {x: 971, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &311832259
@@ -940,7 +940,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -164, y: -238}
+  m_AnchoredPosition: {x: -164, y: -302}
   m_SizeDelta: {x: 643, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &316295588
@@ -963,7 +963,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: E or Enter to close
+  m_text: Scroll to read   |   E or Enter to close
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1280,7 +1280,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1120, y: 626}
+  m_SizeDelta: {x: 1120, y: 754}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &418857042
 MonoBehaviour:
@@ -1785,7 +1785,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 359, y: -238}
+  m_AnchoredPosition: {x: 359, y: -302}
   m_SizeDelta: {x: 253, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &727684406
@@ -2002,7 +2002,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 134}
+  m_AnchoredPosition: {x: 0, y: 198}
   m_SizeDelta: {x: 971, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &817958219
@@ -2883,7 +2883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 239}
+  m_AnchoredPosition: {x: 0, y: 303}
   m_SizeDelta: {x: 971, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1380049514
@@ -3261,23 +3261,70 @@ MonoBehaviour:
   doctorDialogueBody: {fileID: 1364561733}
   doctorAcknowledgeButton: {fileID: 761264421}
   researchGallery: {fileID: 481720524}
-  researchImages: []
-  researchNotes: 'Zombie DNA shows what the outbreak changed. Genesis needs samples
-    from different infected zones to learn which changes they have in common.
+  researchImages:
+  - {fileID: 21300000, guid: 5b2ac8b7481952d4b92c332c01f58eb2, type: 3}
+  researchNotes: '<b>GENESIS RESEARCH INSTITUTE</b>
 
 
-    Those
-    shared changes give us a starting point for a cure.'
+    <b>Subject:</b> Global
+    Zombie Infection
+
+    <b>Classification:</b> Restricted Access
+
+    <b>Date:</b>
+    Year 2000
+
+
+    <b>Overview of the Outbreak</b>
+
+
+    In the year 2000, an unidentified
+    infectious disease rapidly spread across the globe, triggering a worldwide catastrophe.
+    Those infected eventually lost their human consciousness and transformed into
+    aggressive, zombie-like creatures. The infection spread at an alarming rate,
+    overwhelming communities, collapsing governments, and leaving much of the world''s
+    population either infected or deceased.
+
+
+    As civilization fell apart, the
+    remaining human survivors struggled to find safe places and essential resources.
+    With no known cure available, humanity''s survival became increasingly uncertain.
+
+
+    <b>Genesis
+    Research Institute</b>
+
+
+    Amid the ongoing crisis, the Genesis Research Institute
+    was established to investigate the infection and develop a possible cure. Its
+    primary objective is to understand the virus by studying infected specimens and
+    collecting biological samples.
+
+
+    One of the institute''s major research initiatives
+    involves gathering zombie DNA from different outbreak sites. These samples are
+    transported to the institute''s laboratories, where researchers analyze their
+    genetic composition in hopes of identifying the infection''s origin, behavior,
+    and possible weaknesses.
+
+
+    <b>Current Research Status</b>
+
+
+    Despite numerous
+    efforts, a reliable cure has yet to be developed. Research teams continue to
+    conduct field investigations and collect samples under dangerous conditions.
+    Every successful recovery brings scientists one step closer to understanding
+    the infection.
+
+
+    Humanity''s survival depends on the success of this research.'
   missionBrief: 'Ryder, take this field watch. I''ll send you updates while you''re
     out there.
 
 
     <color=#8EDCE1><b>Collect 10 zombie DNA samples</b></color>
-    in the first infected zone. Bring the sealed canisters back to Genesis.
-
-
-    Read
-    the research file before you deploy through the lab''s field exit.'
+    in the first infected zone. Bring the sealed canisters back to Genesis.'
 --- !u!4 &1465054805
 Transform:
   m_ObjectHideFlags: 0
@@ -4207,7 +4254,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -28}
-  m_SizeDelta: {x: 971, y: 276}
+  m_SizeDelta: {x: 971, y: 404}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2019258055
 MonoBehaviour:
