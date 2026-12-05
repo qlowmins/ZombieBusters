@@ -165,8 +165,8 @@ public sealed class WaveOneLoadout : MonoBehaviour
     private void RefreshHud()
     {
         WeaponSpec weapon = WeaponCatalog.Get(EquippedWeapon);
-        string hint = Magazine != 0 ? "" : Reserve > 0 ? "\n[R] RELOAD" : "\nFIND AMMO";
+        string hint = Magazine == 0 && Reserve == 0 ? "\nFIND AMMO" : "\nRELOAD (R)";
         ammoText.text = $"<b>{weapon.Name.ToUpperInvariant()}</b>\nMAGAZINE  {Magazine} / {weapon.MagazineSize}\nRESERVE  {Reserve}{hint}";
-        kitsText.text = $"HEALTH KITS  {HealthKits}   [E]";
+        kitsText.text = $"HEALTH KITS  {HealthKits}   (E)";
     }
 }
