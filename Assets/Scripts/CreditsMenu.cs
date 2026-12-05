@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,8 @@ public sealed class CreditsMenu : MonoBehaviour
     [SerializeField] private Button openButton;
     [SerializeField] private Button mechanicsButton;
     [SerializeField] private Button backButton;
+    [SerializeField] private Button switchSectionButton;
+    [SerializeField] private TMP_Text switchSectionLabel;
     [SerializeField] private ScrollRect scrollView;
     [SerializeField] private TMP_Text panelTitle;
     [SerializeField] private TMP_Text panelBody;
@@ -18,16 +21,27 @@ public sealed class CreditsMenu : MonoBehaviour
 
     private bool pauseWasEnabled;
     private Button returnButton;
+    private string creditsText;
+    private bool showingMechanics;
 
     private void Awake()
     {
-        string creditsText = panelBody.text;
-        openButton.onClick.AddListener(() => Open(openButton, "Credits", creditsText));
-        mechanicsButton.onClick.AddListener(() => Open(mechanicsButton, "Mechanics", mechanicsText));
+        creditsText = panelBody.text;
+        openButton.onClick.AddListener(() => Open(openButton, false));
+        mechanicsButton.onClick.AddListener(() => Open(mechanicsButton, true));
+        switchSectionButton.onClick.AddListener(() => ShowSection(!showingMechanics));
         backButton.onClick.AddListener(Close);
     }
 
-    private void Open(Button sourceButton, string title, string body)
+    private void Update()
+    {
+        if (panel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        {
+            StartCoroutine(CloseAfterEscape());
+        }
+    }
+
+    private void Open(Button sourceButton, bool mechanics)
     {
         if (pauseManager.pauseMenuUI.activeSelf || weaponStorePanel.activeSelf)
         {
@@ -37,14 +51,21 @@ public sealed class CreditsMenu : MonoBehaviour
         pauseWasEnabled = pauseManager.enabled;
         pauseManager.enabled = false;
         returnButton = sourceButton;
-        panelTitle.text = title;
-        panelBody.text = body;
         menuButtons.SetActive(false);
         panel.SetActive(true);
+        ShowSection(mechanics);
+        backButton.Select();
+    }
+
+    private void ShowSection(bool mechanics)
+    {
+        showingMechanics = mechanics;
+        panelTitle.text = mechanics ? "Mechanics" : "Credits";
+        panelBody.text = mechanics ? mechanicsText : creditsText;
+        switchSectionLabel.text = mechanics ? "Credits" : "Mechanics";
         Canvas.ForceUpdateCanvases();
         scrollView.StopMovement();
         scrollView.verticalNormalizedPosition = 1f;
-        backButton.Select();
     }
 
     private void Close()
@@ -53,5 +74,15 @@ public sealed class CreditsMenu : MonoBehaviour
         menuButtons.SetActive(true);
         pauseManager.enabled = pauseWasEnabled;
         returnButton.Select();
+    }
+
+    private IEnumerator CloseAfterEscape()
+    {
+        // Restore pause input after the Escape press has passed.
+        yield return null;
+        if (panel.activeSelf)
+        {
+            Close();
+        }
     }
 }
