@@ -7021,8 +7021,10 @@ MonoBehaviour:
   - {fileID: 1301847749}
   spawnVariants:
   - {fileID: 988620774}
-  startingPopulation: 10
-  respawnDelay: 10
+  startingPopulation: 26
+  nearbyAtStart: 5
+  zombiesPerSample: 2
+  respawnDelay: 7
 --- !u!4 &855143130
 Transform:
   m_ObjectHideFlags: 0
