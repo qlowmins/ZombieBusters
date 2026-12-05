@@ -10915,6 +10915,71 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.055412725, y: 0.06358016, z: 0.055024996}
   m_Center: {x: 0, y: 0.0013414527, z: 0.025355875}
+--- !u!1 &855143128
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 855143130}
+  - component: {fileID: 855143129}
+  m_Layer: 0
+  m_Name: Wave zombie spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &855143129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855143128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f5681fe740a8f46bb0a173aa7b419a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  player: {fileID: 1327237781}
+  startingZombies:
+  - {fileID: 1746433904}
+  - {fileID: 82453176}
+  - {fileID: 367993330}
+  - {fileID: 602255867}
+  - {fileID: 163732373}
+  - {fileID: 560903351}
+  - {fileID: 108621603}
+  - {fileID: 611123579}
+  - {fileID: 1870367327}
+  - {fileID: 747312777}
+  - {fileID: 1923394331}
+  - {fileID: 149823677}
+  - {fileID: 956430275}
+  - {fileID: 925811734}
+  spawnVariants:
+  - {fileID: 1746433904}
+  - {fileID: 1870367327}
+  startingPopulation: 18
+  respawnDelay: 10
+--- !u!4 &855143130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855143128}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &856778048 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1189529853000058984, guid: 6867102d9c52d66479b8cbf0d5cc5da0, type: 3}
@@ -25607,3 +25672,4 @@ SceneRoots:
   - {fileID: 154573049}
   - {fileID: 1875665655}
   - {fileID: 1347945300}
+  - {fileID: 855143130}

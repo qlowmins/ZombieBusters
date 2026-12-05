@@ -31,6 +31,8 @@ public sealed class WaveProgression : MonoBehaviour
 
     public int CurrentHealth => health;
     public int MaxHealth { get; private set; }
+    internal int SamplesCollected => samplesCollected;
+    internal bool CollectingSamples => !defeatBossToClear && !outcomeResolved && health > 0 && samplesCollected < requiredSamples;
 
     private void Awake()
     {
