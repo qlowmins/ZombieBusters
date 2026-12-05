@@ -539,8 +539,6 @@ GameObject:
   - component: {fileID: 249107878}
   - component: {fileID: 249107877}
   - component: {fileID: 249107876}
-  - component: {fileID: 249107880}
-  - component: {fileID: 249107879}
   m_Layer: 5
   m_Name: instructionsBtn
   m_TagString: Untagged
@@ -650,47 +648,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 249107874}
   m_CullTransparentMesh: 1
---- !u!114 &249107879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 249107874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 4
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 249107880}
-          m_TargetAssemblyTypeName: tipsScript, Assembly-CSharp
-          m_MethodName: tipsGame
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
---- !u!114 &249107880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 249107874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61a6d0973bf61914b9cb70b77ce5333f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &280699672
 GameObject:
   m_ObjectHideFlags: 0
@@ -3940,8 +3897,53 @@ MonoBehaviour:
   menuButtons: {fileID: 1961249520}
   panel: {fileID: 750031320}
   openButton: {fileID: 856443579}
+  mechanicsButton: {fileID: 249107876}
   backButton: {fileID: 1199845118}
   scrollView: {fileID: 1111658794}
+  panelTitle: {fileID: 218987195}
+  panelBody: {fileID: 442231517}
+  mechanicsText: '<color=#AAD595><size=34><b>Controls</b></size></color>
+
+
+    <b>WASD</b><pos=245>Move
+
+    <b>Mouse</b><pos=245>Look
+    and aim
+
+    <b>Space</b><pos=245>Jump
+
+    <b>Shift</b><pos=245>Hold to sprint
+
+    <b>Ctrl</b><pos=245>Hold
+    to crouch
+
+    <b>Left click</b><pos=245>Shoot
+
+    <b>1 / 2 / 3</b><pos=245>Switch
+    owned weapons
+
+    <b>R</b><pos=245>Reload
+
+    <b>E</b><pos=245>Interact in
+    the lab or use a health kit in combat
+
+    <b>Esc</b><pos=245>Pause
+
+
+    Walk
+    over supplies and DNA samples to pick them up.
+
+
+    <color=#AAD595><size=34><b>Objectives</b></size></color>
+
+
+    <b>Wave
+    1</b><pos=245>Collect 10 DNA samples
+
+    <b>Wave 2</b><pos=245>Collect 5 more
+    DNA samples
+
+    <b>Wave 3</b><pos=245>Defeat Widowmayer'
   pauseManager: {fileID: 98998644}
   weaponStorePanel: {fileID: 846227474}
 --- !u!1 &2093926513
