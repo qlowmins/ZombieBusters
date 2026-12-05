@@ -7021,10 +7021,10 @@ MonoBehaviour:
   - {fileID: 1301847749}
   spawnVariants:
   - {fileID: 988620774}
-  startingPopulation: 26
-  nearbyAtStart: 5
-  zombiesPerSample: 2
-  respawnDelay: 7
+  startingPopulation: 16
+  nearbyAtStart: 2
+  zombiesPerSample: 1
+  respawnDelay: 16
 --- !u!4 &855143130
 Transform:
   m_ObjectHideFlags: 0
@@ -10419,7 +10419,7 @@ MonoBehaviour:
   enemyTag: enemyBoss
   contactDamage: 0
   sustainedDamage: 0
-  clearedScene: WidowmayerIntro
+  clearedScene: Wave3
   gameOverScene: BossGameover
   coinText: {fileID: 633862022}
   coinPrefab: {fileID: 6574347930128316790, guid: 58744ea44ceef7e40a76b51a85272c67, type: 3}
@@ -17573,8 +17573,8 @@ MonoBehaviour:
     text: We've already dispatched a rescue team. They're on their way, but it'll
       take some time. Stay alive and keep your guard up, Ryder!
   - sampleCount: 5
-    text: Ryder, there's a cave nearby. It might provide temporary shelter. Head
-      inside and wait for further instructions. Be careful!
+    text: Ryder, head to the extraction point. The rescue helicopter will meet you
+      at the landing pad.
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

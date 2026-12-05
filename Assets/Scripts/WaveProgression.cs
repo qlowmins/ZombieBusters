@@ -22,10 +22,17 @@ public sealed class WaveProgression : MonoBehaviour
     [SerializeField] private WaveDepositNotice depositNotice;
     [SerializeField] private FieldWatchMessage fieldWatch;
     [SerializeField] private CanvasGroup clearFade;
+    [Header("Extraction encounter")]
+    [SerializeField] private BoxCollider bossApproach;
+    [SerializeField] private Widowmayer extractionBoss;
+    [SerializeField] private GameObject bossHud;
+    [SerializeField] private GameObject extractionGate;
+    [SerializeField] private BoxCollider landingZone;
 
     private int samplesCollected;
     private int unbankedCoins;
     private bool bossDefeated;
+    private bool reachedLandingZone;
     private bool outcomeResolved;
     private AudioSource pickupAudio;
 
@@ -47,6 +54,22 @@ public sealed class WaveProgression : MonoBehaviour
     {
         if (outcomeResolved || health <= 0)
         {
+            return;
+        }
+
+        if (other == bossApproach)
+        {
+            bossApproach.enabled = false;
+            bossHud.SetActive(true);
+            extractionBoss.gameObject.SetActive(true);
+            fieldWatch.enabled = true;
+            UpdateObjectiveText();
+            return;
+        }
+
+        if (other == landingZone)
+        {
+            reachedLandingZone = bossDefeated;
             return;
         }
 
@@ -102,15 +125,40 @@ public sealed class WaveProgression : MonoBehaviour
 
     private void UpdateObjectiveText()
     {
-        if (objectiveText != null)
+        if (objectiveText == null)
         {
-            objectiveText.text = defeatBossToClear ? "Defeat Widowmayer" : $"DNA Samples  {samplesCollected} / {requiredSamples}";
+            return;
+        }
+
+        if (!defeatBossToClear)
+        {
+            objectiveText.text = $"DNA Samples  {samplesCollected} / {requiredSamples}";
+        }
+        else if (bossDefeated && landingZone != null)
+        {
+            objectiveText.text = "Reach the helicopter landing pad";
+        }
+        else if (bossApproach != null && bossApproach.enabled)
+        {
+            objectiveText.text = "Head to the extraction point";
+        }
+        else
+        {
+            objectiveText.text = "Defeat Widowmayer";
         }
     }
 
     public void SignalBossDefeated()
     {
         bossDefeated = true;
+        if (landingZone != null)
+        {
+            Destroy(extractionBoss.gameObject);
+            bossHud.SetActive(false);
+            extractionGate.SetActive(false);
+            landingZone.enabled = true;
+            UpdateObjectiveText();
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -169,7 +217,9 @@ public sealed class WaveProgression : MonoBehaviour
     {
         // Both pickup and damage callbacks for this frame have already run.
         bool playerDied = health <= 0;
-        bool cleared = defeatBossToClear ? bossDefeated : samplesCollected >= requiredSamples;
+        bool cleared = defeatBossToClear
+            ? bossDefeated && (landingZone == null || reachedLandingZone)
+            : samplesCollected >= requiredSamples;
         if (outcomeResolved || (!playerDied && !cleared))
         {
             return;

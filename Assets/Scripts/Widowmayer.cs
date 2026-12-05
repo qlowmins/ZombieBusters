@@ -299,6 +299,11 @@ public sealed class Widowmayer : MonoBehaviour
 
     private void OnDisable()
     {
+        if (webOrb != null)
+        {
+            webOrb.gameObject.SetActive(false);
+        }
+
         if (slowUntil > 0f)
         {
             ClearSlow();

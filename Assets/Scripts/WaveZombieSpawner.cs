@@ -7,12 +7,12 @@ public sealed class WaveZombieSpawner : MonoBehaviour
     [SerializeField] private WaveProgression player;
     [SerializeField] private WaveOneZombie[] startingZombies;
     [SerializeField] private WaveOneZombie[] spawnVariants;
-    [SerializeField, Min(1)] private int startingPopulation = 32;
-    [SerializeField, Min(0)] private int nearbyAtStart = 6;
-    [SerializeField, Min(1)] private int zombiesPerSample = 2;
-    [SerializeField, Min(1f)] private float respawnDelay = 7f;
+    [SerializeField, Min(1)] private int startingPopulation = 18;
+    [SerializeField, Min(0)] private int nearbyAtStart = 2;
+    [SerializeField, Min(1)] private int zombiesPerSample = 1;
+    [SerializeField, Min(1f)] private float respawnDelay = 18f;
 
-    private const float SpawnInterval = 0.4f;
+    private const float SpawnInterval = 2.75f;
     private const float PlayerClearance = 14f;
     private const float NearbyLimit = 22f;
     private const float NearbyPathLimit = 32f;
@@ -59,6 +59,7 @@ public sealed class WaveZombieSpawner : MonoBehaviour
         navFilter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
         spawnPath = new NavMeshPath();
         nextNearbyDirection = Random.Range(0, NearbyDirections);
+        nextSpawnAt = Time.time + SpawnInterval;
         FindSpawnSites();
         foreach (WaveOneZombie zombie in startingZombies)
         {
