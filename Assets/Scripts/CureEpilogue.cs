@@ -72,7 +72,7 @@ public sealed class CureEpilogue : MonoBehaviour
             trialLighting.SetActive(true);
             monitor.text = "TRIAL ACTIVE";
             captionTitle.text = "The first cure trial";
-            caption.text = "<b>Dr. Grey</b>  Ryder got us the samples we needed. Let's start the first trial.";
+            ShowDebriefLine("Ryder got us the samples we needed. Let's start the first trial.");
             continueButton.gameObject.SetActive(true);
         }
 
@@ -88,7 +88,7 @@ public sealed class CureEpilogue : MonoBehaviour
 
     private void ShowDebriefLine(string line)
     {
-        caption.text = "<b>Dr. Grey</b>  " + line;
+        caption.text = "<b>Dr. Grey:</b>  " + line;
     }
 
     private void FrameShot(Transform start, Transform end, float progress)

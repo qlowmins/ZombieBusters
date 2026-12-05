@@ -26,7 +26,7 @@ public sealed class RescueExtraction : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
         startedAt = Time.unscaledTime;
-        caption.text = "<b>Dr. Grey</b>  Widowmayer is down. The rescue team is at the extraction point.";
+        caption.text = "<b>Dr. Grey:</b>  Widowmayer is down. The rescue team is at the extraction point.";
         FrameShot(0f);
     }
 
@@ -39,7 +39,7 @@ public sealed class RescueExtraction : MonoBehaviour
         if (!ryderResponded && elapsed >= GreySeconds)
         {
             ryderResponded = true;
-            caption.text = "<b>Ryder</b>  Copy, Dr. Grey. I have the DNA samples.";
+            caption.text = "<b>Ryder:</b>  Copy, Dr. Grey. I have the DNA samples.";
         }
 
         if (elapsed >= SceneSeconds)

@@ -20303,7 +20303,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <b>Dr. Grey</b>  Widowmayer is down. The rescue team is at the extraction
+  m_text: <b>Dr. Grey:</b>  Widowmayer is down. The rescue team is at the extraction
     point.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
