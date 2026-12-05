@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,17 +21,16 @@ public sealed class WaveProgression : MonoBehaviour
     [SerializeField] private CoinPickup coinPrefab;
     [SerializeField] private WaveDepositNotice depositNotice;
     [SerializeField] private FieldWatchMessage fieldWatch;
+    [SerializeField] private CanvasGroup clearFade;
 
     private int samplesCollected;
     private int unbankedCoins;
     private bool bossDefeated;
-    private bool goliathEncountered;
     private bool outcomeResolved;
     private AudioSource pickupAudio;
 
     public int CurrentHealth => health;
     public int MaxHealth { get; private set; }
-    public bool NeedsGoliathWarning => fieldWatch != null && !goliathEncountered && !outcomeResolved && health > 0;
 
     private void Awake()
     {
@@ -72,10 +72,7 @@ public sealed class WaveProgression : MonoBehaviour
 
         samplesCollected++;
         UpdateObjectiveText();
-        if (samplesCollected == 1)
-        {
-            fieldWatch?.ShowFirstSample();
-        }
+        fieldWatch?.ShowSampleMilestone(samplesCollected);
     }
 
     public void DropCoins(Vector3 position, int amount)
@@ -106,15 +103,6 @@ public sealed class WaveProgression : MonoBehaviour
         if (objectiveText != null)
         {
             objectiveText.text = defeatBossToClear ? "Defeat Widowmayer" : $"DNA Samples  {samplesCollected} / {requiredSamples}";
-        }
-    }
-
-    public void NotifyGoliathEncounter()
-    {
-        if (NeedsGoliathWarning)
-        {
-            goliathEncountered = true;
-            fieldWatch.ShowGoliathWarning();
         }
     }
 
@@ -186,16 +174,46 @@ public sealed class WaveProgression : MonoBehaviour
         }
 
         outcomeResolved = true;
-        if (!playerDied)
-        {
-            int? deposited = WeaponProfile.Deposit(unbankedCoins);
-            if (depositNotice != null)
-            {
-                Instantiate(depositNotice).Show(deposited);
-            }
-        }
+        int? deposited = playerDied ? 0 : WeaponProfile.Deposit(unbankedCoins);
         unbankedCoins = 0;
         UpdateCoinText();
-        SceneManager.LoadScene(playerDied ? gameOverScene : clearedScene);
+        if (playerDied)
+        {
+            SceneManager.LoadScene(gameOverScene);
+            return;
+        }
+
+        StartCoroutine(CompleteWave(deposited));
+    }
+
+    private IEnumerator CompleteWave(int? deposited)
+    {
+        while ((fieldWatch != null && fieldWatch.HasPendingMessages) || WavePause.BlocksGameplayInput)
+        {
+            yield return null;
+        }
+
+        if (clearFade != null)
+        {
+            const float fadeSeconds = 0.65f;
+            float elapsed = 0f;
+            while (elapsed < fadeSeconds)
+            {
+                bool paused = WavePause.BlocksGameplayInput;
+                clearFade.gameObject.SetActive(!paused);
+                if (!paused)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    clearFade.alpha = Mathf.Clamp01(elapsed / fadeSeconds);
+                }
+                yield return null;
+            }
+        }
+
+        if (depositNotice != null)
+        {
+            Instantiate(depositNotice).Show(deposited);
+        }
+        SceneManager.LoadScene(clearedScene);
     }
 }

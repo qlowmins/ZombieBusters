@@ -10182,8 +10182,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ryder, I have your signal. Keep those sample canisters sealed until you're
-    back at Genesis.
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10214,7 +10213,7 @@ MonoBehaviour:
   m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 22
+  m_fontSizeMin: 20
   m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
@@ -10534,8 +10533,16 @@ MonoBehaviour:
   card: {fileID: 1303862331}
   messageText: {fileID: 750452834}
   objectiveCard: {fileID: 362916430}
-  firstSample: First sample confirmed, Ryder. Keep the canister sealed.
-  goliathWarning: Goliath ahead, Ryder. Back away when it winds up to strike.
+  openingMessages:
+  - Ryder, your objective is to collect 10 DNA samples while defending yourself against
+    zombie attacks. Stay focused and be careful out there. Good luck!
+  sampleMessages:
+  - sampleCount: 5
+    text: You're halfway there, Ryder. Just five more to go. Keep it up, and stay
+      alert!
+  - sampleCount: 9
+    text: Wait... what is this signal we're picking up? That's strange. We'll investigate
+      it further. For now, just finish your mission. You're almost there.
 --- !u!1001 &800827613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16254,6 +16261,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 6574347930128316790, guid: 58744ea44ceef7e40a76b51a85272c67, type: 3}
   depositNotice: {fileID: 6650210234431461879, guid: 3b9ea7f974d8d374ba82185e0742b889, type: 3}
   fieldWatch: {fileID: 797065454}
+  clearFade: {fileID: 0}
 --- !u!114 &1327237782
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6641,6 +6641,7 @@ RectTransform:
   - {fileID: 1164563065}
   - {fileID: 5200000001}
   - {fileID: 482963108}
+  - {fileID: 1169058474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -8579,6 +8580,94 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1169058470
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1169058474}
+  - component: {fileID: 1169058471}
+  - component: {fileID: 1169058473}
+  - component: {fileID: 1169058472}
+  m_Layer: 5
+  m_Name: Wave clear fade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!225 &1169058471
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169058470}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &1169058472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169058470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1169058473
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169058470}
+  m_CullTransparentMesh: 1
+--- !u!224 &1169058474
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169058470}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 797065453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1183477765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10274,6 +10363,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 6574347930128316790, guid: 58744ea44ceef7e40a76b51a85272c67, type: 3}
   depositNotice: {fileID: 6650210234431461879, guid: 3b9ea7f974d8d374ba82185e0742b889, type: 3}
   fieldWatch: {fileID: 5200000025}
+  clearFade: {fileID: 1169058471}
 --- !u!114 &1327237791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17359,7 +17449,7 @@ MonoBehaviour:
   m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 22
+  m_fontSizeMin: 20
   m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
@@ -17412,8 +17502,17 @@ MonoBehaviour:
   card: {fileID: 5200000000}
   messageText: {fileID: 5200000024}
   objectiveCard: {fileID: 0}
-  firstSample: First sample confirmed, Ryder. Keep the canister sealed.
-  goliathWarning: Goliath ahead, Ryder. Back away when it winds up to strike.
+  openingMessages:
+  - Ryder, be careful. We've detected unusual signals coming from the area. Our latest
+    readings suggest that some zombies may be undergoing mutations. This is something
+    we haven't encountered before. Proceed with extreme caution.
+  sampleMessages:
+  - sampleCount: 3
+    text: We've already dispatched a rescue team. They're on their way, but it'll
+      take some time. Stay alive and keep your guard up, Ryder!
+  - sampleCount: 5
+    text: Ryder, there's a cave nearby. It might provide temporary shelter. Head
+      inside and wait for further instructions. Be careful!
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

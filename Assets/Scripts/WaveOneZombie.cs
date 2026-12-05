@@ -123,11 +123,6 @@ public sealed class WaveOneZombie : MonoBehaviour
         }
 
         bool canStrike = CanStrike(toPlayer);
-        if (target.NeedsGoliathWarning && CompareTag("enemyBoss") && (canStrike || HasSightOfPlayer()))
-        {
-            target.NotifyGoliathEncounter();
-        }
-
         if (canStrike)
         {
             agent.isStopped = true;
@@ -183,11 +178,6 @@ public sealed class WaveOneZombie : MonoBehaviour
         if (damage <= 0 || Health <= 0)
         {
             return;
-        }
-
-        if (target.NeedsGoliathWarning && CompareTag("enemyBoss"))
-        {
-            target.NotifyGoliathEncounter();
         }
 
         Health = Mathf.Max(0, Health - damage);

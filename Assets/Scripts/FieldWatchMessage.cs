@@ -1,55 +1,47 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public sealed class FieldWatchMessage : MonoBehaviour
 {
-    private const float ObjectiveDisplaySeconds = 5f;
-    private const float OpeningDisplaySeconds = 10f;
-    private const float StoryDisplaySeconds = 6f;
+    [Serializable]
+    private struct SampleMessage
+    {
+        [Min(1)] public int sampleCount;
+        [TextArea] public string text;
+    }
 
     [SerializeField] private GameObject card;
     [SerializeField] private TMP_Text messageText;
     [SerializeField] private GameObject objectiveCard;
-    [SerializeField, TextArea] private string firstSample = "First sample confirmed, Ryder. Keep the canister sealed.";
-    [SerializeField, TextArea] private string goliathWarning = "Goliath ahead, Ryder. Back away when it winds up to strike.";
+    [SerializeField, TextArea] private string[] openingMessages = Array.Empty<string>();
+    [SerializeField] private SampleMessage[] sampleMessages = Array.Empty<SampleMessage>();
 
-    private readonly Queue<(string Text, float Duration)> pending = new Queue<(string, float)>();
-    private string openingText;
-    private bool showingOpening;
+    private readonly Queue<string> pending = new Queue<string>();
     private float secondsRemaining;
-    private GameObject activeCard;
+
+    public bool HasPendingMessages => secondsRemaining > 0f || pending.Count > 0;
 
     private void Awake()
     {
         card.SetActive(false);
-        activeCard = card;
-        if (objectiveCard != null)
+        if (objectiveCard != null) objectiveCard.SetActive(false);
+
+        foreach (string message in openingMessages)
         {
-            openingText = messageText.text;
-            activeCard = objectiveCard;
-            secondsRemaining = ObjectiveDisplaySeconds;
-            objectiveCard.SetActive(true);
+            pending.Enqueue(message);
         }
     }
 
-    public void ShowFirstSample()
+    public void ShowSampleMilestone(int sampleCount)
     {
-        QueueStory(firstSample, StoryDisplaySeconds);
-    }
-
-    public void ShowGoliathWarning()
-    {
-        QueueStory(goliathWarning, StoryDisplaySeconds);
-    }
-
-    public void QueueStory(string message, float duration)
-    {
-        pending.Enqueue((message, duration));
-        if (showingOpening)
+        foreach (SampleMessage message in sampleMessages)
         {
-            secondsRemaining = 0f;
-            showingOpening = false;
+            if (message.sampleCount == sampleCount)
+            {
+                pending.Enqueue(message.text);
+            }
         }
     }
 
@@ -57,29 +49,18 @@ public sealed class FieldWatchMessage : MonoBehaviour
     {
         if (WavePause.BlocksGameplayInput)
         {
-            activeCard.SetActive(false);
+            card.SetActive(false);
             return;
         }
 
-        secondsRemaining -= Time.unscaledDeltaTime;
-        if (secondsRemaining <= 0f)
+        secondsRemaining = Mathf.Max(0f, secondsRemaining - Time.unscaledDeltaTime);
+        if (secondsRemaining <= 0f && pending.Count > 0)
         {
-            activeCard.SetActive(false);
-            activeCard = card;
-            showingOpening = false;
-            if (pending.Count > 0)
-            {
-                (messageText.text, secondsRemaining) = pending.Dequeue();
-            }
-            else if (openingText != null)
-            {
-                messageText.text = openingText;
-                openingText = null;
-                showingOpening = true;
-                secondsRemaining = OpeningDisplaySeconds;
-            }
+            string message = pending.Dequeue();
+            messageText.text = message;
+            secondsRemaining = Mathf.Max(5f, message.Length / 22f);
         }
 
-        activeCard.SetActive(secondsRemaining > 0f);
+        card.SetActive(secondsRemaining > 0f);
     }
 }
