@@ -105,7 +105,7 @@ public sealed class GenesisBriefing : MonoBehaviour
             SetPrompt(TargetInView() switch
             {
                 Subject.ResearchFile => "[E]   Read the research file",
-                Subject.Doctor => "[E]   Speak to Dr. Grey",
+                Subject.Doctor => readFile ? "[E]   Speak to Dr. Grey" : "Read the research file first.",
                 Subject.Exit => Briefed ? "[E]   Deploy to Wave 1" : "Field exit locked. Complete the briefing.",
                 _ => string.Empty
             });
@@ -134,7 +134,7 @@ public sealed class GenesisBriefing : MonoBehaviour
             leaving = true;
             SceneManager.LoadScene("MainGame");
         }
-        else if (target == Subject.ResearchFile || target == Subject.Doctor)
+        else if (target == Subject.ResearchFile || (target == Subject.Doctor && readFile))
         {
             cardSubject = target;
             OpenBriefingCard(target);
@@ -157,7 +157,7 @@ public sealed class GenesisBriefing : MonoBehaviour
 
         bool isFile = target == Subject.ResearchFile;
         activeCard = briefingCard;
-        cardTitle.text = isFile ? "Research file" : "Dr. Edward Grey";
+        cardTitle.text = isFile ? "Confidential research file" : "Dr. Edward Grey";
         cardBody.text = isFile ? researchNotes : missionBrief;
         researchGallery.gameObject.SetActive(isFile && researchGallery.childCount > 0);
         activeCard.SetActive(true);
