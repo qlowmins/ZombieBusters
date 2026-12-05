@@ -334,7 +334,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -3731,7 +3731,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -7407,7 +7407,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -7678,7 +7678,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -8453,7 +8453,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -8823,7 +8823,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -9280,7 +9280,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -9986,7 +9986,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -13868,7 +13868,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
@@ -14920,7 +14920,7 @@ MonoBehaviour:
   target: {fileID: 1327237790}
   startingHealth: 180
   attackDamage: 28
-  detectionRange: 20
+  detectionRange: 30
   attackRange: 4.25
   windUpSeconds: 1.15
   attackRecovery: 2.2
