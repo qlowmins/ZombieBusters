@@ -45,6 +45,12 @@ public sealed class FieldWatchMessage : MonoBehaviour
         }
     }
 
+    public void ShowImmediately(string message)
+    {
+        messageText.text = message;
+        secondsRemaining = Mathf.Max(5f, message.Length / 22f);
+    }
+
     private void LateUpdate()
     {
         if (WavePause.BlocksGameplayInput)
@@ -56,9 +62,7 @@ public sealed class FieldWatchMessage : MonoBehaviour
         secondsRemaining = Mathf.Max(0f, secondsRemaining - Time.unscaledDeltaTime);
         if (secondsRemaining <= 0f && pending.Count > 0)
         {
-            string message = pending.Dequeue();
-            messageText.text = message;
-            secondsRemaining = Mathf.Max(5f, message.Length / 22f);
+            ShowImmediately(pending.Dequeue());
         }
 
         card.SetActive(secondsRemaining > 0f);

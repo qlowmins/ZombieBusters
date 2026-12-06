@@ -62,7 +62,6 @@ public sealed class WaveProgression : MonoBehaviour
             bossApproach.enabled = false;
             bossHud.SetActive(true);
             extractionBoss.gameObject.SetActive(true);
-            fieldWatch.enabled = true;
             UpdateObjectiveText();
             return;
         }
@@ -158,6 +157,7 @@ public sealed class WaveProgression : MonoBehaviour
             extractionGate.SetActive(false);
             landingZone.enabled = true;
             UpdateObjectiveText();
+            fieldWatch?.ShowImmediately("head to the helipad real quick! rescue is here!");
         }
     }
 
