@@ -10534,7 +10534,7 @@ MonoBehaviour:
   messageText: {fileID: 750452834}
   objectiveCard: {fileID: 362916430}
   openingMessages:
-  - Ryder, your objective is to collect 10 DNA samples while defending yourself against
+  - Ryder, your objective is to <color=#FF5C5C>collect 10 DNA samples</color> while defending yourself against
     zombie attacks. Stay focused and be careful out there. Good luck!
   sampleMessages:
   - sampleCount: 5

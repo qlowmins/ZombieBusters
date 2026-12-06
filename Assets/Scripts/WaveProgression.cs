@@ -157,7 +157,7 @@ public sealed class WaveProgression : MonoBehaviour
             extractionGate.SetActive(false);
             landingZone.enabled = true;
             UpdateObjectiveText();
-            fieldWatch?.ShowImmediately("head to the helipad real quick! rescue is here!");
+            fieldWatch?.ShowImmediately("<color=#FF5C5C>Head to the helipad</color> real quick! Rescue is here!");
         }
     }
 
