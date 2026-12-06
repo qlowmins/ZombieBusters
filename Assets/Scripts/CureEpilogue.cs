@@ -19,6 +19,7 @@ public sealed class CureEpilogue : MonoBehaviour
     [SerializeField] private TMP_Text captionTitle;
     [SerializeField] private TMP_Text caption;
     [SerializeField] private Button continueButton;
+    [SerializeField] private Button skipButton;
     private const float IntakeMoveSeconds = 5.5f;
     private const float ReassuranceSeconds = 6f;
     private const float FindingsSeconds = 9f;
@@ -36,9 +37,10 @@ public sealed class CureEpilogue : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        startedAt = Time.unscaledTime;
+        startedAt = Time.time;
         continueButton.gameObject.SetActive(false);
-        continueButton.onClick.AddListener(ContinueToWinner);
+        continueButton.onClick.AddListener(ShowResults);
+        skipButton.onClick.AddListener(ShowResults);
         trialLighting.SetActive(false);
         captionTitle.text = "Back at Genesis";
         ShowDebriefLine(Reassurance);
@@ -47,7 +49,9 @@ public sealed class CureEpilogue : MonoBehaviour
 
     private void Update()
     {
-        float elapsed = Time.unscaledTime - startedAt;
+        if (leaving || WavePause.BlocksGameplayInput) return;
+
+        float elapsed = Time.time - startedAt;
         const float restStartsAt = ReassuranceSeconds + FindingsSeconds;
         const float trialStartsAt = restStartsAt + RestSeconds;
         if (elapsed < trialStartsAt)
@@ -73,16 +77,19 @@ public sealed class CureEpilogue : MonoBehaviour
             monitor.text = "TRIAL ACTIVE";
             captionTitle.text = "The first cure trial";
             ShowDebriefLine("Ryder got us the samples we needed. Let's start the first trial.");
-            continueButton.gameObject.SetActive(true);
         }
 
         float trialElapsed = elapsed - trialStartsAt;
         FrameShot(trialStart, trialEnd, trialElapsed / TrialMoveSeconds);
         greyReach.SampleAnimation(greyRig, Mathf.Min(trialElapsed, greyReach.length));
         assistantReach.SampleAnimation(assistantRig, Mathf.Min(trialElapsed, assistantReach.length));
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+        if (trialElapsed >= TrialMoveSeconds)
         {
-            ContinueToWinner();
+            continueButton.gameObject.SetActive(true);
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+            {
+                ShowResults();
+            }
         }
     }
 
@@ -99,9 +106,9 @@ public sealed class CureEpilogue : MonoBehaviour
             Quaternion.Slerp(start.rotation, end.rotation, ease));
     }
 
-    private void ContinueToWinner()
+    private void ShowResults()
     {
-        if (!trialStarted || leaving)
+        if (leaving || WavePause.BlocksGameplayInput)
         {
             return;
         }

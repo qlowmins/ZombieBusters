@@ -23,7 +23,6 @@ public sealed class WaveProgression : MonoBehaviour
     [SerializeField] private FieldWatchMessage fieldWatch;
     [SerializeField] private CanvasGroup clearFade;
     [Header("Extraction encounter")]
-    [SerializeField] private BoxCollider bossApproach;
     [SerializeField] private Widowmayer extractionBoss;
     [SerializeField] private GameObject bossHud;
     [SerializeField] private GameObject extractionGate;
@@ -54,15 +53,6 @@ public sealed class WaveProgression : MonoBehaviour
     {
         if (outcomeResolved || health <= 0)
         {
-            return;
-        }
-
-        if (other == bossApproach)
-        {
-            bossApproach.enabled = false;
-            bossHud.SetActive(true);
-            extractionBoss.gameObject.SetActive(true);
-            UpdateObjectiveText();
             return;
         }
 
@@ -136,10 +126,6 @@ public sealed class WaveProgression : MonoBehaviour
         else if (bossDefeated && landingZone != null)
         {
             objectiveText.text = "Reach the helicopter landing pad";
-        }
-        else if (bossApproach != null && bossApproach.enabled)
-        {
-            objectiveText.text = "Head to the extraction point";
         }
         else
         {

@@ -12,6 +12,8 @@ public sealed class WavePause : MonoBehaviour
     [SerializeField] private bool enableStore;
 
     private static int inputBlockedFrame = -1;
+    private CursorLockMode previousLockState;
+    private bool wasCursorVisible;
 
     public bool IsPaused { get; private set; }
     public static bool BlocksGameplayInput => Time.timeScale == 0f || Time.frameCount == inputBlockedFrame;
@@ -63,14 +65,21 @@ public sealed class WavePause : MonoBehaviour
 
     private void SetPaused(bool paused)
     {
+        if (paused)
+        {
+            previousLockState = Cursor.lockState;
+            wasCursorVisible = Cursor.visible;
+            EventSystem.current?.SetSelectedGameObject(null);
+        }
+
         IsPaused = paused;
         if (!paused && enableStore && store.IsOpen) store.Close();
         panel.SetActive(paused);
         inputBlockedFrame = Time.frameCount;
         Time.timeScale = paused ? 0f : 1f;
         AudioListener.pause = paused;
-        Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = paused;
+        Cursor.lockState = paused ? CursorLockMode.None : previousLockState;
+        Cursor.visible = paused || wasCursorVisible;
     }
 
     private void OpenStore()

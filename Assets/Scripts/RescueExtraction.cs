@@ -25,7 +25,7 @@ public sealed class RescueExtraction : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = false;
-        startedAt = Time.unscaledTime;
+        startedAt = Time.time;
         caption.text = "<b>Dr. Grey:</b>  Widowmayer is down. The rescue team is at the extraction point.";
         FrameShot(0f);
     }
@@ -34,7 +34,7 @@ public sealed class RescueExtraction : MonoBehaviour
     {
         if (leaving) return;
 
-        float elapsed = Time.unscaledTime - startedAt;
+        float elapsed = Time.time - startedAt;
         FrameShot(elapsed);
         if (!ryderResponded && elapsed >= GreySeconds)
         {
