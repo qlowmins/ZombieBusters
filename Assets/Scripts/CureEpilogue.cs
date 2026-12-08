@@ -38,7 +38,6 @@ public sealed class CureEpilogue : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         startedAt = Time.time;
-        continueButton.gameObject.SetActive(false);
         continueButton.onClick.AddListener(ShowResults);
         skipButton.onClick.AddListener(ShowResults);
         trialLighting.SetActive(false);
@@ -83,13 +82,9 @@ public sealed class CureEpilogue : MonoBehaviour
         FrameShot(trialStart, trialEnd, trialElapsed / TrialMoveSeconds);
         greyReach.SampleAnimation(greyRig, Mathf.Min(trialElapsed, greyReach.length));
         assistantReach.SampleAnimation(assistantRig, Mathf.Min(trialElapsed, assistantReach.length));
-        if (trialElapsed >= TrialMoveSeconds)
+        if (trialElapsed >= TrialMoveSeconds && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
         {
-            continueButton.gameObject.SetActive(true);
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
-            {
-                ShowResults();
-            }
+            ShowResults();
         }
     }
 
