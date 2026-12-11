@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.03
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -16330,7 +16330,6 @@ MonoBehaviour:
   depositNotice: {fileID: 6650210234431461879, guid: 3b9ea7f974d8d374ba82185e0742b889, type: 3}
   fieldWatch: {fileID: 797065454}
   clearFade: {fileID: 0}
-  bossApproach: {fileID: 0}
   extractionBoss: {fileID: 0}
   bossHud: {fileID: 0}
   extractionGate: {fileID: 0}

@@ -438,7 +438,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: WIDOWMAYER   680 / 680
+  m_text: WIDOWMAYER   1360 / 1360
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7933,7 +7933,7 @@ MonoBehaviour:
   webOrb: {fileID: 646432436}
   visualAnimation: {fileID: 462740048}
   webMuzzle: {fileID: 462740046}
-  maxHealth: 680
+  maxHealth: 1360
   arenaMin: {x: -14.9, y: -21}
   arenaMax: {x: 14.9, y: 21}
 --- !u!136 &877066534
