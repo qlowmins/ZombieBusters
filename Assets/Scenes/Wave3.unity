@@ -7936,6 +7936,15 @@ MonoBehaviour:
   maxHealth: 1360
   arenaMin: {x: -14.9, y: -21}
   arenaMax: {x: 14.9, y: 21}
+  ammoPickupPrefab: {fileID: 6952525969477260008, guid: 0369a4695b9144941b5d4ac70c55e7f6, type: 3}
+  ammoSpawnPoints:
+  - {x: 0, y: 0.04, z: -12}
+  - {x: -10, y: 0.04, z: -5}
+  - {x: 10, y: 0.04, z: -10}
+  - {x: 0, y: 0.04, z: 8}
+  - {x: -5, y: 0.04, z: -17}
+  - {x: 13, y: 0.04, z: 0}
+  - {x: -10, y: 0.04, z: 17}
 --- !u!136 &877066534
 CapsuleCollider:
   m_ObjectHideFlags: 0

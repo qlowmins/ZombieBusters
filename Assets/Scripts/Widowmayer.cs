@@ -22,6 +22,17 @@ public sealed class Widowmayer : MonoBehaviour
     [SerializeField, Min(1)] private int maxHealth = 510;
     [SerializeField] private Vector2 arenaMin = new Vector2(-16f, -21f);
     [SerializeField] private Vector2 arenaMax = new Vector2(16f, 23f);
+    [SerializeField] private SupplyPickup ammoPickupPrefab;
+    [SerializeField] private Vector3[] ammoSpawnPoints =
+    {
+        new Vector3(0f, 0.04f, -12f),
+        new Vector3(-10f, 0.04f, -5f),
+        new Vector3(10f, 0.04f, -10f),
+        new Vector3(0f, 0.04f, 8f),
+        new Vector3(-5f, 0.04f, -17f),
+        new Vector3(13f, 0.04f, 0f),
+        new Vector3(-10f, 0.04f, 17f)
+    };
 
     private const float OrientingSeconds = 3.5f;
     private const float PounceWindup = 1.3f;
@@ -41,6 +52,8 @@ public sealed class Widowmayer : MonoBehaviour
 
     private readonly RaycastHit[] webHits = new RaycastHit[16];
     private FirstPersonMovement movement;
+    private WaveOneLoadout loadout;
+    private SupplyPickup spawnedAmmo;
     private CapsuleCollider body;
     private Collider playerBody;
     private Phase phase;
@@ -62,6 +75,7 @@ public sealed class Widowmayer : MonoBehaviour
         body = GetComponent<CapsuleCollider>();
         playerBody = player.GetComponent<Collider>();
         movement = player.GetComponent<FirstPersonMovement>();
+        loadout = player.GetComponent<WaveOneLoadout>();
         Health = maxHealth;
         RefreshHealth();
         pounceRing.enabled = false;
@@ -82,6 +96,8 @@ public sealed class Widowmayer : MonoBehaviour
         {
             return;
         }
+
+        EnsureArenaAmmo();
 
         if (slowUntil > 0f && Time.time >= slowUntil)
         {
@@ -125,6 +141,71 @@ public sealed class Widowmayer : MonoBehaviour
         {
             player.SignalBossDefeated();
         }
+    }
+
+    private void EnsureArenaAmmo()
+    {
+        if (Health <= 0 || ammoPickupPrefab == null || loadout == null || loadout.Magazine > 0 || loadout.Reserve > 0)
+        {
+            return;
+        }
+
+        if (spawnedAmmo != null && spawnedAmmo.gameObject.activeSelf)
+        {
+            return;
+        }
+
+        spawnedAmmo = Instantiate(ammoPickupPrefab, ChooseAmmoSpawnPoint(), Quaternion.identity);
+    }
+
+    private Vector3 ChooseAmmoSpawnPoint()
+    {
+        if (ammoSpawnPoints == null || ammoSpawnPoints.Length == 0)
+        {
+            return new Vector3(0f, 0.04f, -12f);
+        }
+
+        Vector3 playerPosition = player.transform.position;
+        Vector3 bossPosition = transform.position;
+        SupplyPickup[] activePickups = FindObjectsOfType<SupplyPickup>();
+        Vector3 bestPoint = ammoSpawnPoints[0];
+        float bestScore = float.PositiveInfinity;
+
+        for (int i = 0; i < ammoSpawnPoints.Length; i++)
+        {
+            Vector3 candidate = ammoSpawnPoints[i];
+            float playerDistance = Vector3.Distance(playerPosition, candidate);
+            if (playerDistance < 4f)
+            {
+                continue;
+            }
+
+            bool overlapsPickup = false;
+            for (int j = 0; j < activePickups.Length; j++)
+            {
+                if (activePickups[j] != null && activePickups[j].gameObject.activeSelf
+                    && (activePickups[j].transform.position - candidate).sqrMagnitude < 4f)
+                {
+                    overlapsPickup = true;
+                    break;
+                }
+            }
+
+            if (overlapsPickup)
+            {
+                continue;
+            }
+
+            float bossDistance = Vector3.Distance(bossPosition, candidate);
+            float score = playerDistance + (bossDistance < 6f ? 15f : 0f);
+            if (score < bestScore)
+            {
+                bestScore = score;
+                bestPoint = candidate;
+            }
+        }
+
+        return bestPoint;
     }
 
     private void BeginWindup()
